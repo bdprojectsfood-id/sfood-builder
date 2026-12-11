@@ -19,7 +19,7 @@ Language: talk to the user in Bahasa Indonesia, short and plain. Everything peop
 
 ## Ground rules
 
-- Edit only skills in this plugin's `skills/` folder. Never edit a skill from another plugin (`bmad-method`, `smart-platform`, `prd-for-gas`, `gas-*`, `web-automation-builder` and others): an update of that plugin overwrites the edit. Handle such a gap as in "When the gap is in another plugin" below.
+- Edit only skills in this plugin's `skills/` folder. Never edit a skill from another plugin, including the support copies in `plugins/` (`bmad-method`, `smart-platform`, `prd-for-gas`, `gas-*`, `web-automation-builder` and others): an update of that plugin overwrites the edit. Handle such a gap as in "When the gap is in another plugin" below.
 - Read an external skill before you rely on it or tell the user to install it. Installed plugin skills are under `~/.claude/plugins/`; search there for its SKILL.md.
 - Show the plan and wait for the user's yes before the first edit (step 3). Commit and tag only after a second yes (step 7). Push only when the user asks.
 - Install no skill that is not installed yet. `scripts/build.ps1 -Sync` only updates skills that are already in `~/.claude/skills/`.

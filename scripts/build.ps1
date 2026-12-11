@@ -9,29 +9,39 @@ $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root 'dist\claude-ai'
 New-Item -ItemType Directory -Force $dist | Out-Null
 $skills = Get-ChildItem (Join-Path $root 'skills') -Directory
+# Support plugins: every plugins/<plugin>/skills/<skill> folder.
+$support = @(Get-ChildItem (Join-Path $root 'plugins') -Directory -ErrorAction SilentlyContinue |
+  ForEach-Object { Get-ChildItem (Join-Path $_.FullName 'skills') -Directory -ErrorAction SilentlyContinue })
+$supportDist = Join-Path $dist 'pendukung'
 $bad = 0
 
-foreach ($d in $skills) {
-  $zip = Join-Path $dist "$($d.Name).zip"
-  if (Test-Path $zip) { Remove-Item $zip -Confirm:$false }
-  $z = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
-  try {
-    foreach ($f in Get-ChildItem $d.FullName -Recurse -File) {
-      # Forward slashes: Compress-Archive in PowerShell 5.1 writes backslashes; do not use it.
-      $rel = $d.Name + '/' + $f.FullName.Substring($d.FullName.Length + 1).Replace('\', '/')
-      [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $f.FullName, $rel)
+# One zip per skill folder, entries "name/..." with forward slashes.
+# Compress-Archive in PowerShell 5.1 writes backslashes; do not use it.
+function Build-Zips($folders, $outDir) {
+  New-Item -ItemType Directory -Force $outDir | Out-Null
+  foreach ($d in $folders) {
+    $zip = Join-Path $outDir "$($d.Name).zip"
+    if (Test-Path $zip) { Remove-Item $zip -Confirm:$false }
+    $z = [System.IO.Compression.ZipFile]::Open($zip, 'Create')
+    try {
+      foreach ($f in Get-ChildItem $d.FullName -Recurse -File) {
+        $rel = $d.Name + '/' + $f.FullName.Substring($d.FullName.Length + 1).Replace('\', '/')
+        [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $f.FullName, $rel)
+      }
+    } finally { $z.Dispose() }
+    Write-Output "zip  $(Split-Path $outDir -Leaf)/$($d.Name).zip"
+  }
+  # Zips whose skill folder is gone (renamed or removed skill).
+  foreach ($z in Get-ChildItem $outDir -Filter *.zip) {
+    if (@($folders).Name -notcontains $z.BaseName) {
+      Remove-Item $z.FullName -Confirm:$false
+      Write-Output "removed stale $($z.Name)"
     }
-  } finally { $z.Dispose() }
-  Write-Output "zip  $($d.Name).zip"
-}
-
-# Zips whose skill folder is gone (renamed or removed skill).
-foreach ($z in Get-ChildItem $dist -Filter *.zip) {
-  if ($skills.Name -notcontains $z.BaseName) {
-    Remove-Item $z.FullName -Confirm:$false
-    Write-Output "removed stale $($z.Name)"
   }
 }
+
+Build-Zips $skills $dist
+Build-Zips $support $supportDist
 
 if ($Sync) {
   $inst = Join-Path $env:USERPROFILE '.claude\skills'

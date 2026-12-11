@@ -1,0 +1,1 @@
+{"name": "gas-pro-api-2", "description": "GAS sebagai REST API dengan login dan peran (RBAC) untuk frontend terpisah (GitHub Pages/Vercel/Netlify): login ID+sandi di Sheets, token HMAC, 3 peran, manajemen pengguna, audit, akses darurat. Pakai saat app GAS REST butuh login, peran, atau area admin/member. App publik tanpa login: gas-pro-api."}

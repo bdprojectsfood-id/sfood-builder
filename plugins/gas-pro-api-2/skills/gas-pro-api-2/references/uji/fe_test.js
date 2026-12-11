@@ -1,0 +1,35 @@
+// Uji api.js dengan fetch/localStorage palsu
+const fs = require('fs'), vm = require('vm');
+let L = 0, G = 0; const cek = (n, k, i) => { k ? L++ : (G++, console.log('  ✗', n, i !== undefined ? JSON.stringify(i) : '')); };
+const store = {}; const events = [];
+global.window = global; global.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } };
+global.Event = class { constructor(t) { this.type = t; } }; global.dispatchEvent = (e) => events.push(e.type);
+let calls = [], script = [];
+global.fetch = async (url, opt) => { const body = JSON.parse(opt.body); calls.push({ url, opt, body }); const s = script.shift(); if (s instanceof Error) throw s; return { json: async () => s }; };
+vm.runInThisContext(fs.readFileSync('api.js', 'utf8'));
+(async () => {
+  cek('esc menetralkan tag & atribut', esc('<img src=x onerror="alert(1)">') === '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
+  cek("esc menetralkan ' ` &", esc("a'b`c&d") === 'a&#39;b&#96;c&amp;d' && esc(null) === '' && esc(0) === '0');
+  const r0 = await api('ping'); cek('GAS_URL placeholder ditolak', r0.code === 'CONFIG' && calls.length === 0);
+  APP_CONFIG.GAS_URL = 'https://script.google.com/macros/s/ABC/exec';
+  script = [{ ok: true, data: 1 }]; let r = await api('ping');
+  cek('POST text/plain, token di body (bukan URL)', calls[0].opt.method === 'POST' && calls[0].opt.headers['Content-Type'].startsWith('text/plain') && !calls[0].url.includes('token') && calls[0].body.action === 'ping');
+  cek('baca: tanpa reqId', calls[0].body.reqId === '');
+  Sesi.set({ token: 'TOK', exp: Date.now() + 1e6, me: { role: 'admin' } });
+  calls = []; script = [{ ok: true }]; await api('x'); cek('token dikirim dari sesi', calls[0].body.token === 'TOK');
+  Sesi.set({ token: 'TOK', exp: Date.now() - 1, me: {} }); cek('sesi kedaluwarsa dianggap tak ada', Sesi.get() === null);
+  Sesi.set({ token: 'TOK', exp: Date.now() + 1e6, me: {} });
+  calls = []; script = [new Error('jaringan putus'), new Error('putus lagi'), { ok: true, data: 'jadi' }];
+  r = await api('data.simpan', { a: 1 }, { write: true });
+  cek('tulis: retry sampai berhasil', r.ok && calls.length === 3, calls.length);
+  cek('tulis: reqId SAMA di semua percobaan', new Set(calls.map((c) => c.body.reqId)).size === 1 && calls[0].body.reqId.length > 8);
+  calls = []; script = [new Error('x'), new Error('y')];
+  r = await api('ping'); cek('baca: tidak diulang, galat jaringan ramah', r.code === 'NETWORK' && calls.length === 1);
+  events.length = 0; script = [{ ok: false, code: 'AUTH' }]; await api('x');
+  cek('AUTH → sesi dihapus + event', Sesi.get() === null && events.includes('sesi-berakhir'));
+  events.length = 0; script = [{ ok: false, code: 'MUST_CHANGE_PASSWORD' }]; await api('x');
+  cek('MUST_CHANGE_PASSWORD → event', events.includes('wajib-ganti-sandi'));
+  const menu = [{ id: 'a', roles: ['admin'] }, { id: 'b' }, { id: 'c', roles: ['admin', 'operator'] }];
+  cek('menuUntuk per peran', menuUntuk(menu, 'member').map((m) => m.id).join() === 'b' && menuUntuk(menu, 'operator').map((m) => m.id).join() === 'b,c');
+  console.log('FRONTEND: ' + L + ' lulus, ' + G + ' gagal'); if (G) process.exitCode = 1;
+})();

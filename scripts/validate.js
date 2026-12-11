@@ -93,6 +93,34 @@ for (const name of skills) {
   console.log(`${name}: ${issues.length ? issues.join("; ") : "OK"}`);
 }
 
+// Marketplace: every local source exists, and its plugin.json name matches the entry.
+const market = JSON.parse(read(".claude-plugin/marketplace.json"));
+const supportSkills = [];
+for (const p of market.plugins) {
+  if (typeof p.source !== "string" || p.source === "./") continue;
+  const pj = path.join(root, p.source, ".claude-plugin/plugin.json");
+  if (!fs.existsSync(pj)) { console.log(`marketplace ${p.name}: no plugin.json at ${p.source}`); total++; continue; }
+  const name = JSON.parse(fs.readFileSync(pj, "utf8").replace(/^﻿/, "")).name;
+  if (name !== p.name) { console.log(`marketplace ${p.name}: plugin.json name is "${name}"`); total++; }
+  const sd = path.join(root, p.source, "skills");
+  if (fs.existsSync(sd)) for (const s of fs.readdirSync(sd)) supportSkills.push(path.join(sd, s));
+}
+for (const d of fs.existsSync(path.join(root, "plugins")) ? fs.readdirSync(path.join(root, "plugins")) : []) {
+  if (fs.statSync(path.join(root, "plugins", d)).isDirectory() && !market.plugins.some((p) => p.source === "./plugins/" + d)) {
+    console.log(`plugins/${d}: not listed in marketplace.json`);
+    total++;
+  }
+}
+if (checkDist) {
+  for (const s of supportSkills) {
+    const zip = path.join(root, "dist/claude-ai/pendukung", path.basename(s) + ".zip");
+    if (!fs.existsSync(zip) || newest(s) > fs.statSync(zip).mtimeMs) {
+      console.log(`pendukung/${path.basename(s)}.zip: missing or older than the skill (run build.ps1)`);
+      total++;
+    }
+  }
+}
+
 if (checkDist) {
   for (const z of fs.readdirSync(path.join(root, "dist/claude-ai")).filter((f) => f.endsWith(".zip"))) {
     if (!skills.includes(z.slice(0, -4))) {

@@ -1,0 +1,1 @@
+{"name": "prd-for-gas", "description": "Menyusun PRD aplikasi web Google Apps Script (REST API + frontend terpisah) lewat tanya-jawab bahasa awam. Dua mode: Lengkap (5 sesi bergerbang) atau Ringkas (3 tahap, AI merekomendasikan arsitektur). Pakai saat user minta membuat PRD, merancang aplikasi GAS (form, Sheets, dashboard admin), atau menyebut GEMS PRD, sebelum coding."}

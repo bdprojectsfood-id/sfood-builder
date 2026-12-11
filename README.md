@@ -57,18 +57,29 @@ Langkah yang harus dikerjakan orang ditulis sebagai panduan di folder `guides/`,
 
 ### Claude Code (disarankan)
 
-1. Repo tim: https://github.com/bdprojectsfood-id/sfood-builder (Private; minta akses baca ke pemilik repo).
-2. Di Claude Code, jalankan:
+Satu perintah memasang semua plugin yang dipakai alur tim: skill tim, 14 plugin pendukung, `bmad-method`, `smart-platform`, `engineering`, `design`, dan `product-management`.
+
+1. Minta akses baca ke repo https://github.com/bdprojectsfood-id/sfood-builder (Private).
+2. Clone repo, lalu jalankan dari folder repo:
    ```
-   /plugin marketplace add https://github.com/bdprojectsfood-id/sfood-builder
-   /plugin install sfood-builder@sfood-builder
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-all.ps1
    ```
-3. Untuk update: `/plugin marketplace update sfood-builder`.
+   Tambah `-WithOptional` untuk `caveman` dan `context-mode`. Tambah `-SkipSupport` kalau plugin pendukung sudah ada di akun claude.ai Anda, supaya tidak dobel.
+3. Buka sesi Claude Code baru.
+4. Untuk update: jalankan script yang sama lagi.
+
+`smart-platform` butuh jaringan kantor atau VPN. Plugin pendukung ada di `plugins/`; asal dan batas pemakaiannya ada di `plugins/README.md`.
+
+Hanya skill tim, tanpa script:
+```
+/plugin marketplace add https://github.com/bdprojectsfood-id/sfood-builder
+/plugin install sfood-builder@sfood-builder
+```
 
 ### claude.ai
 
 1. Buka Settings, lalu Capabilities, lalu Skills.
-2. Upload tiap file di `dist/claude-ai/` (satu zip per skill).
+2. Upload tiap file di `dist/claude-ai/` (satu zip per skill tim). Zip plugin pendukung ada di `dist/claude-ai/pendukung/`; upload hanya yang belum ada di akun Anda.
 
 ## Mengubah skill
 

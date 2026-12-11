@@ -1,11 +1,84 @@
 {
   "name": "sfood-builder",
-  "owner": { "name": "Farras" },
+  "description": "sfood-builder: team skills for internal automation, plus the support plugins they use.",
+  "owner": {
+    "name": "Farras"
+  },
   "plugins": [
     {
       "name": "sfood-builder",
       "source": "./",
       "description": "Team skills for internal automation projects, from idea to 24/7 operation."
+    },
+    {
+      "name": "diagram-design",
+      "source": "./plugins/diagram-design",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, timeline, swimlane, quadrant, radar/spider, polar chart (polar/radial lollipop), l"
+    },
+    {
+      "name": "gas-doc-engine",
+      "source": "./plugins/gas-doc-engine",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Modul generate dokumen berbasis template untuk web app Google Apps Script: pindai placeholder di Docs/Sheets/Slides, form otomatis, TTD multi-pejabat + QR eTTD + PIN, Verifikasi Pusat, keluaran PDF/DO"
+    },
+    {
+      "name": "gas-instant-ux-pro",
+      "source": "./plugins/gas-instant-ux-pro",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Performa app Google Apps Script REST API (gas-pro-api / gas-pro-api-2) dengan frontend terpisah."
+    },
+    {
+      "name": "gas-migrasi-database",
+      "source": "./plugins/gas-migrasi-database",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Migrasi data app Google Apps Script lama ke app baru/upgrade (Sheets → Sheets) lewat modul Import yang aman diulang, dry-run, dan delta sync."
+    },
+    {
+      "name": "gas-notifikasi-wa-crm",
+      "source": "./plugins/gas-notifikasi-wa-crm",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Modul notifikasi WA Fonnte + Email untuk app GAS: saklar on/off, matriks event, blast per batch 10/20/50, deteksi nomor WA, plus CRM kontak Nama-Email-WA."
+    },
+    {
+      "name": "gas-pro-api",
+      "source": "./plugins/gas-pro-api",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Skill untuk membangun aplikasi web publik dengan arsitektur modern: Frontend (pure HTML/CSS/JS vanilla) di-deploy ke Blogger, Vercel, Netlify, GitHub Pages, atau WordPress — sementara Google Apps Scri"
+    },
+    {
+      "name": "gas-pro-api-2",
+      "source": "./plugins/gas-pro-api-2",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] GAS sebagai REST API dengan login dan peran (RBAC) untuk frontend terpisah (GitHub Pages/Vercel/Netlify): login ID+sandi di Sheets, token HMAC, 3 peran, manajemen pengguna, audit, akses darurat."
+    },
+    {
+      "name": "gas-rahasia-script-properties",
+      "source": "./plugins/gas-rahasia-script-properties",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Aturan wajib menyimpan rahasia app Google Apps Script (token API, hash sandi, secret sesi, Client ID OAuth, ID spreadsheet/folder) di Script Properties, bukan di kode, Sheets, atau frontend."
+    },
+    {
+      "name": "gas-tagihan-pembayaran",
+      "source": "./plugins/gas-tagihan-pembayaran",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Modul tagihan & pembayaran untuk app web GAS (Sheets/Supabase) — bulanan multi-bulan, sekali bayar, 1 bukti banyak tagihan, verifikasi, batal, potongan, reminder, kwitansi PDF."
+    },
+    {
+      "name": "github-pages-deploy-guide",
+      "source": "./plugins/github-pages-deploy-guide",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Memandu pengguna awam (belum pernah pakai Git/GitHub) menginstal dan men-deploy frontend statis (HTML/CSS/JS) ke GitHub Pages, langkah demi langkah lewat terminal — mulai dari install Git, buat akun, "
+    },
+    {
+      "name": "prd-for-gas",
+      "source": "./plugins/prd-for-gas",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Menyusun PRD aplikasi web Google Apps Script (REST API + frontend terpisah) lewat tanya-jawab bahasa awam."
+    },
+    {
+      "name": "prd-to-wireframe",
+      "source": "./plugins/prd-to-wireframe",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Gunakan skill ini setiap kali pengguna ingin mengubah dokumen PRD (Product Requirements Document) menjadi prompt wireframe siap pakai untuk Google Stitch, Figma, atau tools desain lainnya."
+    },
+    {
+      "name": "web-automation-builder",
+      "source": "./plugins/web-automation-builder",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Gunakan saat user ingin mengotomatiskan kegiatan manual di web internal (upload, klik, isi form, baca hasil) lewat Chrome extension + antrean Google Sheet, memakai kit Web Automation Runner."
+    },
+    {
+      "name": "wireframe-to-uiux",
+      "source": "./plugins/wireframe-to-uiux",
+      "description": "[Pendukung; dibuat orang lain, sumber asli tidak tercatat] Gunakan skill ini setiap kali pengguna ingin mengubah wireframe (yang sudah disetujui atau baru selesai dibuat) menjadi prompt desain UI/UX visual lengkap dan siap pakai untuk Google Stitch, Figma AI,"
     }
   ]
 }

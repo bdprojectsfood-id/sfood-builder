@@ -1,0 +1,1 @@
+{"name": "gas-migrasi-database", "description": "Migrasi data app Google Apps Script lama ke app baru/upgrade (Sheets \u2192 Sheets) lewat modul Import yang aman diulang, dry-run, dan delta sync. Pakai saat user minta migrasi database, upgrade app GAS, atau pindah data member ke versi baru."}

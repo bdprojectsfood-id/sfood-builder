@@ -1,0 +1,1 @@
+{"name": "gas-rahasia-script-properties", "description": "Aturan wajib menyimpan rahasia app Google Apps Script (token API, hash sandi, secret sesi, Client ID OAuth, ID spreadsheet/folder) di Script Properties, bukan di kode, Sheets, atau frontend. Pakai saat membangun, menambah integrasi/login, atau mengaudit app GAS."}
