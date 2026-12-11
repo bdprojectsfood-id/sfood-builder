@@ -1,4 +1,4 @@
-# sfood-automation
+# sfood-builder
 
 Skill tim untuk proyek otomasi internal, dari ide sampai jalan 24 jam. Buka `alur-proyek.html` untuk melihat alurnya.
 
@@ -61,9 +61,9 @@ Langkah yang harus dikerjakan orang ditulis sebagai panduan di folder `guides/`,
 2. Di Claude Code, jalankan:
    ```
    /plugin marketplace add <URL repo ini>
-   /plugin install sfood-automation@sfood-automation
+   /plugin install sfood-builder@sfood-builder
    ```
-3. Untuk update: `/plugin marketplace update sfood-automation`.
+3. Untuk update: `/plugin marketplace update sfood-builder`.
 
 ### claude.ai
 

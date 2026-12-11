@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Panduan: pasang plugin sfood-automation untuk tim</title>
+<title>Panduan: pasang plugin sfood-builder untuk tim</title>
 <meta name="claude:search" content="Panduan langkah demi langkah untuk membagikan plugin skill tim: push repo git ke server tim, lalu upload skill ke claude.ai. Kiri berisi kartu langkah dengan tempat, akun, hal yang perlu diketahui, hasil yang benar, dan centang. Kanan berisi panel tetap dengan tombol salin perintah dan daftar masalah.">
 <style>
 :root{--bg:#F6F6F4;--fg:#1A1A1A;--muted:#5C5C58;--card:#FFFFFF;--line:#E4E4E0;--accent:#1D4ED8;--tint:#EEF2FF;--info:#F3F4F8;--ok:#E9F6EE;--okfg:#14532D;--warn:#FFF8EE;--warnfg:#8A4B00;--done:#14532D}
@@ -50,14 +50,14 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background
 <body>
 <div class="wrap">
   <main class="main">
-    <h1>Pasang plugin sfood-automation untuk tim</h1>
+    <h1>Pasang plugin sfood-builder untuk tim</h1>
     <div class="meta">Sekitar 15 menit · <span id="count">0 dari 8 langkah selesai</span></div>
     <div id="steps"></div>
   </main>
   <aside class="side" aria-label="Nilai untuk disalin dan bantuan">
     <div class="field">
       <label class="lbl" for="url">URL repo tim (isi setelah langkah 1)</label>
-      <input id="url" type="url" placeholder="https://git.server-tim/.../sfood-automation.git" autocomplete="off">
+      <input id="url" type="url" placeholder="https://git.server-tim/.../sfood-builder.git" autocomplete="off">
     </div>
     <div style="display:flex;flex-direction:column;gap:8px">
       <span class="lbl">Salin</span>
@@ -71,13 +71,13 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background
 </div>
 <script>
 (function(){
-  var DIR = 'C:\\Users\\farras.alyafi\\Documents\\claude-skills-draft\\sfood-automation';
+  var DIR = 'C:\\Users\\farras.alyafi\\Documents\\claude-skills-draft\\sfood-builder';
   var STEPS = [
-    {part:'A. Bagikan ke tim lewat Git', t:'Buat repo kosong bernama sfood-automation di Git server tim.', w:'Git server tim (misalnya GitHub atau GitLab perusahaan), tombol New repository.', a:'Akun kerja Anda.', k:'Pilih Private. Jangan centang "Add README" atau ".gitignore": repo harus kosong.', ok:'Halaman repo kosong terbuka. Salin URL-nya ke kolom di kanan.'},
-    {t:'Buka terminal di folder plugin.', w:'PowerShell atau Terminal di VS Code. Tempel perintah "Masuk ke folder".', a:'Akun Windows Anda.', k:'Folder ini sudah berisi commit pertama. Jangan hapus folder .git.', ok:'Baris prompt berakhir dengan sfood-automation.'},
+    {part:'A. Bagikan ke tim lewat Git', t:'Buat repo kosong bernama sfood-builder di Git server tim.', w:'Git server tim (misalnya GitHub atau GitLab perusahaan), tombol New repository.', a:'Akun kerja Anda.', k:'Pilih Private. Jangan centang "Add README" atau ".gitignore": repo harus kosong.', ok:'Halaman repo kosong terbuka. Salin URL-nya ke kolom di kanan.'},
+    {t:'Buka terminal di folder plugin.', w:'PowerShell atau Terminal di VS Code. Tempel perintah "Masuk ke folder".', a:'Akun Windows Anda.', k:'Folder ini sudah berisi commit pertama. Jangan hapus folder .git.', ok:'Baris prompt berakhir dengan sfood-builder.'},
     {t:'Sambungkan folder ke repo tim.', w:'Terminal yang sama. Tempel perintah "Sambungkan ke repo".', a:'Akun Windows Anda.', k:'Isi dulu URL repo di kanan, supaya perintahnya lengkap.', ok:'Tidak ada pesan. Itu artinya berhasil.'},
     {t:'Kirim file ke repo tim.', w:'Terminal yang sama. Tempel perintah "Kirim (push)".', a:'Akun kerja Anda di Git server. Kalau diminta login, login lewat browser yang terbuka.', k:'Kalau diminta password di terminal, pakai token akses, bukan password akun.', ok:'Muncul "main -> main". Halaman repo menampilkan folder skills, team-guardrails dan README.'},
-    {t:'Kirim cara pasang ke tim.', w:'Chat tim. Tempel "Cara pasang di Claude Code".', a:'Akun chat Anda.', k:'Anggota tim perlu akses baca ke repo. Tambahkan mereka di Settings repo kalau Private.', ok:'Anggota tim melihat 8 skill sfood-automation di daftar skill Claude Code.'},
+    {t:'Kirim cara pasang ke tim.', w:'Chat tim. Tempel "Cara pasang di Claude Code".', a:'Akun chat Anda.', k:'Anggota tim perlu akses baca ke repo. Tambahkan mereka di Settings repo kalau Private.', ok:'Anggota tim melihat 8 skill sfood-builder di daftar skill Claude Code.'},
     {part:'B. Pasang di claude.ai', t:'Buka halaman Skills di claude.ai.', w:'claude.ai, Settings, Capabilities, Skills. Kalau menunya beda, cari "Skills" di Settings.', a:'Akun claude.ai Anda.', k:'Kalau Skills tidak ada, minta admin organisasi menyalakannya.', ok:'Daftar skill terbuka. Lihat skill tim mana yang sudah ada.'},
     {t:'Upload zip satu per satu.', w:'Tombol Upload skill. File ada di folder "Folder zip" di kanan (8 zip).', a:'Akun claude.ai Anda.', k:'Kalau skill dengan nama yang sama sudah ada di daftar, hapus dulu yang lama, lalu upload yang baru. Upload file .zip apa adanya, jangan diekstrak.', ok:'Skill baru muncul dan aktif: usecase-brainstorm, tool-access, prd-gas-internal, ship-internal, smart-autonomous-agent, test-and-demo, golive-ops, skill-maintenance.'},
     {t:'Tes satu skill.', w:'claude.ai, chat baru. Tempel "Kalimat tes".', a:'Akun claude.ai Anda.', k:'Kalau Claude tidak memakai skill, cek skill-nya aktif di daftar Skills.', ok:'Claude mulai dengan tabel akses (siap, perlu izin, belum ada). Itu tanda usecase-brainstorm jalan.'}
@@ -103,7 +103,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background
       {n:'Sambungkan ke repo', v:'git remote add origin ' + url()},
       {n:'Kirim (push)', v:'git push -u origin main'},
       {n:'Ganti URL repo', v:'git remote set-url origin ' + url()},
-      {n:'Cara pasang di Claude Code', v:'/plugin marketplace add ' + url() + '\n/plugin install sfood-automation@sfood-automation'},
+      {n:'Cara pasang di Claude Code', v:'/plugin marketplace add ' + url() + '\n/plugin install sfood-builder@sfood-builder'},
       {n:'Folder zip', v:DIR + '\\dist\\claude-ai'},
       {n:'Kalimat tes', v:'Ide otomasi apa yang bisa saya buat dengan akses yang saya punya sekarang?'}
     ];

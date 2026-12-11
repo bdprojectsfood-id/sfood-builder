@@ -1,6 +1,6 @@
 ---
 name: skill-maintenance
-description: Change, add, check or release only the 8 team skills in the sfood-automation plugin (usecase-brainstorm, tool-access, prd-gas-internal, ship-internal, smart-autonomous-agent, test-and-demo, golive-ops, skill-maintenance) - find what an edit touches across skills, edit in the standard structure, validate, run regression tests with subagents, bump the version, rebuild the claude.ai zips, commit after approval, and write a release note for the team in Bahasa Indonesia. Outside the 6 project stages. Use it whenever the user says "update skill", "perbaiki skill", "tambahin ke skill", "skill kurang", "skill tim", "rilis skill", "versi baru skill", "cek skill tim", "tambah jenis proyek", "tambah skill baru ke plugin", "rapihin deskripsi skill", "biar skill kepanggil", names a team skill and says it lacks something ("test-and-demo kurang ..., tambahin"), or reports a gap a team skill showed in a real project. Only for skills in this plugin; for any other skill use skill-creator.
+description: Change, add, check or release only the 8 team skills in the sfood-builder plugin (usecase-brainstorm, tool-access, prd-gas-internal, ship-internal, smart-autonomous-agent, test-and-demo, golive-ops, skill-maintenance) - find what an edit touches across skills, edit in the standard structure, validate, run regression tests with subagents, bump the version, rebuild the claude.ai zips, commit after approval, and write a release note for the team in Bahasa Indonesia. Outside the 6 project stages. Use it whenever the user says "update skill", "perbaiki skill", "tambahin ke skill", "skill kurang", "skill tim", "rilis skill", "versi baru skill", "cek skill tim", "tambah jenis proyek", "tambah skill baru ke plugin", "rapihin deskripsi skill", "biar skill kepanggil", names a team skill and says it lacks something ("test-and-demo kurang ..., tambahin"), or reports a gap a team skill showed in a real project. Only for skills in this plugin; for any other skill use skill-creator.
 ---
 
 # Skill maintenance (outside the 6 stages)
@@ -12,7 +12,7 @@ Language: talk to the user in Bahasa Indonesia, short and plain. Everything peop
 ## Inputs
 
 - The request: what is wrong or missing, in which project and stage, what happened, and what should have happened. Ask for this evidence when the user gives only a wish ("skill kurang bagus").
-- The plugin repo `sfood-automation` (git, branch main). It holds `skills/<name>/SKILL.md`, `scripts/validate.js`, `scripts/build.ps1`, `README.md`, `alur-proyek.html`, `guides/`, `team-guardrails/`, `.claude-plugin/plugin.json` and `dist/claude-ai/`. If the current folder is not this repo, ask for its path.
+- The plugin repo `sfood-builder` (git, branch main). It holds `skills/<name>/SKILL.md`, `scripts/validate.js`, `scripts/build.ps1`, `README.md`, `alur-proyek.html`, `guides/`, `team-guardrails/`, `.claude-plugin/plugin.json` and `dist/claude-ai/`. If the current folder is not this repo, ask for its path.
 - `references/regression.md` in this skill: routing prompts, flow scenarios and the subagent brief for step 6.
 
 **No repo** (for example on claude.ai; check this before asking for a repo path): ask the user to upload or paste every team SKILL.md, `README.md`, `.claude-plugin/plugin.json`, `alur-proyek.html` and `guides/panduan-pasang-plugin.html`, and do steps 1 to 4 from them. Run the step 6 flow scenarios yourself in the conversation, one at a time, and mark routing tests as skipped. Then give every changed file complete, with the version bump and the release note, and give the commands of steps 5 and 7 as a numbered guide for the user to run in Claude Code. Ask them to paste back the output of `node scripts/validate.js`, and check it.
@@ -104,7 +104,7 @@ When the change comes from a real project gap, or adds a project type or a skill
 Write the release note in Bahasa Indonesia, ready to paste in the team chat:
 - version and date;
 - one line per change, in plain words;
-- Claude Code users: `/plugin marketplace update sfood-automation`;
+- Claude Code users: `/plugin marketplace update sfood-builder`;
 - claude.ai users: which zips to upload again. On a rename or removal: which old skill to delete first, because two copies with the same content both trigger;
 - running projects: what to add or change, if anything;
 - test results from step 6.
