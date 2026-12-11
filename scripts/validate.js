@@ -20,6 +20,12 @@ const RETIRED = {
 };
 
 const checkDist = process.argv.includes("--dist");
+// Latest modification time of any file under dir.
+const newest = (dir) =>
+  fs.readdirSync(dir, { withFileTypes: true }).reduce((m, e) => {
+    const p = path.join(dir, e.name);
+    return Math.max(m, e.isDirectory() ? newest(p) : fs.statSync(p).mtimeMs);
+  }, 0);
 const count = (text, s) => text.split(s).length - 1;
 
 const skills = fs
@@ -28,7 +34,12 @@ const skills = fs
   .map((d) => d.name)
   .sort();
 
-const plugin = JSON.parse(read(".claude-plugin/plugin.json"));
+const pluginRaw = read(".claude-plugin/plugin.json");
+if (pluginRaw.charCodeAt(0) === 0xfeff) {
+  console.log("plugin.json: starts with a BOM (save as UTF-8 without BOM)");
+  process.exit(1);
+}
+const plugin = JSON.parse(pluginRaw);
 const readme = read("README.md");
 const guide = read("guides/panduan-pasang-plugin.html");
 
@@ -71,10 +82,24 @@ for (const name of skills) {
   if (!plugin.description.includes(name)) issues.push("not listed in plugin.json description");
   if (!readme.includes("`" + name + "`")) issues.push("not in README");
   if (!guide.includes(name)) issues.push("not in guides/panduan-pasang-plugin.html");
-  if (checkDist && !fs.existsSync(path.join(root, "dist/claude-ai", name + ".zip"))) issues.push("no zip in dist/claude-ai");
+  if (checkDist) {
+    const zip = path.join(root, "dist/claude-ai", name + ".zip");
+    if (!fs.existsSync(zip)) issues.push("no zip in dist/claude-ai");
+    // Stale zip: a file in the skill folder is newer than the zip.
+    else if (newest(path.join(root, "skills", name)) > fs.statSync(zip).mtimeMs) issues.push("zip older than the skill files (run build.ps1)");
+  }
 
   total += issues.length;
   console.log(`${name}: ${issues.length ? issues.join("; ") : "OK"}`);
+}
+
+if (checkDist) {
+  for (const z of fs.readdirSync(path.join(root, "dist/claude-ai")).filter((f) => f.endsWith(".zip"))) {
+    if (!skills.includes(z.slice(0, -4))) {
+      console.log(`dist/claude-ai/${z}: no skill folder (run build.ps1)`);
+      total++;
+    }
+  }
 }
 
 if (!/^\d+\.\d+\.\d+$/.test(plugin.version || "")) {

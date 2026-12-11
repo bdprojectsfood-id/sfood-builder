@@ -1,6 +1,6 @@
 ---
 name: skill-maintenance
-description: Change, add, check or release only the 8 team skills in the sfood-builder plugin (usecase-brainstorm, tool-access, prd-gas-internal, ship-internal, smart-autonomous-agent, test-and-demo, golive-ops, skill-maintenance) - find what an edit touches across skills, edit in the standard structure, validate, run regression tests with subagents, bump the version, rebuild the claude.ai zips, commit after approval, and write a release note for the team in Bahasa Indonesia. Outside the 6 project stages. Use it whenever the user says "update skill", "perbaiki skill", "tambahin ke skill", "skill kurang", "skill tim", "rilis skill", "versi baru skill", "cek skill tim", "tambah jenis proyek", "tambah skill baru ke plugin", "rapihin deskripsi skill", "biar skill kepanggil", names a team skill and says it lacks something ("test-and-demo kurang ..., tambahin"), or reports a gap a team skill showed in a real project. Only for skills in this plugin; for any other skill use skill-creator.
+description: Change, add, check or release only the 8 team skills in the sfood-builder plugin (usecase-brainstorm, tool-access, prd-gas-internal, ship-internal, smart-autonomous-agent, test-and-demo, golive-ops, skill-maintenance) - trace what an edit touches, validate, regression-test with subagents, bump the version, rebuild the zips, commit after approval, and write a team release note in Bahasa Indonesia. Outside the 6 project stages. Use it whenever the user says "update skill", "perbaiki skill", "tambahin ke skill", "skill kurang", "skill tim", "rilis skill", "versi baru skill", "cek skill tim", "tambah jenis proyek", "tambah skill baru ke plugin", "rapihin deskripsi skill", "biar skill kepanggil", names a team skill and says it lacks something ("test-and-demo kurang ..., tambahin"), or reports a gap a team skill showed in a real project. Also for a gap in another plugin's skill the team calls (bmad-prd, gas-*) - worked around here, never edited there. For personal or other skills use skill-creator.
 ---
 
 # Skill maintenance (outside the 6 stages)
@@ -15,7 +15,7 @@ Language: talk to the user in Bahasa Indonesia, short and plain. Everything peop
 - The plugin repo `sfood-builder` (git, branch main). It holds `skills/<name>/SKILL.md`, `scripts/validate.js`, `scripts/build.ps1`, `README.md`, `alur-proyek.html`, `guides/`, `team-guardrails/`, `.claude-plugin/plugin.json` and `dist/claude-ai/`. If the current folder is not this repo, ask for its path.
 - `references/regression.md` in this skill: routing prompts, flow scenarios and the subagent brief for step 6.
 
-**No repo** (for example on claude.ai; check this before asking for a repo path): ask the user to upload or paste every team SKILL.md, `README.md`, `.claude-plugin/plugin.json`, `alur-proyek.html` and `guides/panduan-pasang-plugin.html`, and do steps 1 to 4 from them. Run the step 6 flow scenarios yourself in the conversation, one at a time, and mark routing tests as skipped. Then give every changed file complete, with the version bump and the release note, and give the commands of steps 5 and 7 as a numbered guide for the user to run in Claude Code. Ask them to paste back the output of `node scripts/validate.js`, and check it.
+**No repo** (for example on claude.ai; check this before asking for a repo path): ask the user to upload or paste every team SKILL.md, `README.md`, `.claude-plugin/plugin.json`, `alur-proyek.html`, `guides/` and `team-guardrails/`, and the output of `git status --short` and `git tag --sort=-v:refname`, and do steps 1 to 4 from them. Run the step 6 flow scenarios yourself in the conversation, one at a time, and mark routing tests as skipped. Then give every changed file complete, with the version bump and the release note, and give the commands of steps 5 and 7 as a numbered guide for the user to run in Claude Code. Ask them to paste back the output of `node scripts/validate.js`, and check it.
 
 ## Ground rules
 
@@ -50,7 +50,7 @@ Search the whole repo, not only the skill named in the request: `skills/`, `READ
 Shared contracts. Change one, and you must update every skill that reads or writes it, the README table and the diagram:
 - the 16 lines of `## Catatan proyek` (Jenis proyek, Sistem lama, Brief, Akses tool, Izin, Dummy, Aksi terlarang, Penerima alert, PRD, Desain, Security review, Deploy, Tes, E2E, Go-live, Hal terbuka) and which stage fills each;
 - the fixed paths (`docs/brief.md`, `spikes/00-findings.md`, `spikes/NN-<tool>.md`, `spikes/approval-request.md`, `docs/prd.md`, `DESIGN.md`, `EXPERIENCE.md`, `tests/smoke/`, `tests/agent-eval/`, `docs/e2e-report.md`, `docs/cutover.md`, `docs/runbook-ops.md`);
-- the project types (`web-app-gas`, `chrome-extension`, `smart-agent-tool`, `smart-agent-chat`, `pipeline-python`) and each skill's "Entry point by project type";
+- the project types (`web-app-gas`, `chrome-extension`, `smart-agent-tool`, `smart-agent-chat`, `pipeline-python`) and where each skill picks its path by type ("Entry point by project type" in `test-and-demo`, "Project type decides the extra skill" in `ship-internal`);
 - stage numbers and names, each skill's gate, and the re-entry rules after go-live;
 - references to another skill's step by number or heading ("see `ship-internal` step 4").
 
@@ -72,7 +72,7 @@ Wait for a clear yes. If the user changes the plan, show the new plan again.
 - Use exact, unique anchors. For edits across several files, use a script that checks every anchor first and writes nothing if one fails.
 - Keep each description under 1024 characters, with the trigger words. If you change a description, routing tests in step 6 are required.
 - New skill: follow the standard structure. Add it to the README table "Isi", to the skill list in `.claude-plugin/plugin.json` `description`, to the skill list and counts in `guides/panduan-pasang-plugin.html`, and to `alur-proyek.html` when it belongs to a stage. A stage skill has `(stage N: <Tahap>)` in its title and the identical **No project folder** paragraph in `## Inputs`.
-- New project type: grep an existing type name (`pipeline-python`) across the repo and update every hit. Also update the per-type lists that do not name every type: the deploy patterns in `ship-internal` step 4, "Rollback by type" in `golive-ops`, and the "robot types only" rules in `test-and-demo` and `golive-ops` (say whether the new type is a robot type). Add the type to the list in step 2 of this skill.
+- New project type: grep an existing type name (`pipeline-python`) and its plain-words name (`pipeline`, `Python pipeline`) across the repo, and update every hit, including the descriptions (so a request for the new type routes to `ship-internal`, `test-and-demo` and `golive-ops`). Also update the per-type lists that do not name every type: the deploy patterns in `ship-internal` step 4, "Rollback by type" in `golive-ops`, the "robot types only" rules in `test-and-demo` and `golive-ops`, and the robot type definition in the Inputs of `ship-internal` (say whether the new type is a robot type). In step 3, ask the user for the new type's deploy target and rollback, if no skill says it yet. Add the type to the list in step 2 of this skill.
 
 ## 5. Validate
 
@@ -94,7 +94,7 @@ When the change comes from a real project gap, or adds a project type or a skill
 
 ## 7. Release
 
-1. Set the new version in `.claude-plugin/plugin.json`.
+1. Set the new version in `.claude-plugin/plugin.json`. Save it as UTF-8 without BOM (PowerShell 5.1 `Set-Content -Encoding utf8` adds a BOM; `validate.js` rejects it).
 2. Rebuild the zips and update local copies: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Sync`. It builds one zip per skill in `dist/claude-ai/` (entries `name/SKILL.md` with forward slashes; never use `Compress-Archive`), removes zips with no skill folder, copies to the skills already installed in `~/.claude/skills/`, and compares hashes. Check that it ends with `OK`, then run `node scripts/validate.js --dist`.
 3. When the diagram changed, open `alur-proyek.html` and check it. If the user keeps it or a guide as a published page, republish it.
 4. Show `git status --short` and the commit message, and ask for a yes. Then commit, and tag `v<version>`. End the commit message with the attribution line your environment asks for, if any.
@@ -111,8 +111,8 @@ Write the release note in Bahasa Indonesia, ready to paste in the team chat:
 
 ## When the gap is in another plugin
 
-- First check whether a team skill already covers the gap (for a missing security part in a PRD: the security review in `ship-internal` step 3). If it does, tell the user and stop.
-- Add a workaround on our side, in the instruction the team gives that skill. For `bmad-method:bmad-prd` this is the hand-off instruction in the `## Gate and hand off` of `usecase-brainstorm`, which `tool-access`, `ship-internal` and `golive-ops` reuse. Then continue from step 1 as a normal change (class, version, tests, release).
+- First check whether the team already covers the gap, in the instruction the team gives that skill or in a team skill. Example: a PRD from `bmad-method:bmad-prd` without security: `prd-gas-internal` has it as section 9, but check whether the hand-off list for `bmad-prd` asks for it too. If it is covered, tell the user and stop.
+- Otherwise plan a workaround on our side, in the instruction the team gives that skill. For `bmad-method:bmad-prd` this is the hand-off instruction in the `## Gate and hand off` of `usecase-brainstorm`, which `tool-access`, `ship-internal` and `golive-ops` reuse. Handle it as a normal change from step 1 (class, plan and yes, edit in step 4, tests, release).
 - Write a short proposal in Bahasa Indonesia for that plugin's owner: skill name, problem, evidence, suggested change. Give it to the user; do not send it yourself.
 
 ## Gate and hand off

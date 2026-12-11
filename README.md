@@ -57,10 +57,10 @@ Langkah yang harus dikerjakan orang ditulis sebagai panduan di folder `guides/`,
 
 ### Claude Code (disarankan)
 
-1. Simpan repo ini di Git server tim.
+1. Repo tim: https://github.com/bdprojectsfood-id/sfood-builder (Private; minta akses baca ke pemilik repo).
 2. Di Claude Code, jalankan:
    ```
-   /plugin marketplace add <URL repo ini>
+   /plugin marketplace add https://github.com/bdprojectsfood-id/sfood-builder
    /plugin install sfood-builder@sfood-builder
    ```
 3. Untuk update: `/plugin marketplace update sfood-builder`.

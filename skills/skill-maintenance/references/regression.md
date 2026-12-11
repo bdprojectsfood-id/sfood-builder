@@ -26,6 +26,13 @@ Give the subagent the `name` and `description` of every team skill and of the co
 | 16 | "cek skill tim masih rapi ga" | `skill-maintenance` |
 | 17 | "bikin skill pribadi buat nulis caption Instagram" | `anthropic-skills:skill-creator` |
 | 18 | "update app cuti yang udah live, ada bug di tombol approve" | `ship-internal` |
+| 19 | "tolong rapihin deskripsi skill ship-internal biar lebih kepanggil" | `skill-maintenance` |
+| 20 | "edit skill prd-for-gas biar ada bagian keamanan" (personal use, not a team flow gap) | `anthropic-skills:skill-creator` |
+| 21 | "PRD dari bmad-prd di proyek kita ga ada bagian keamanan, tambahin di alur tim" | `skill-maintenance` |
+| 22 | "rilis versi baru plugin sfood-builder" | `skill-maintenance` |
+| 23 | "update runbook ops untuk app cuti" | `golive-ops` |
+| 24 | "bikin PRD buat extension Chrome robot Food Admin" (access already proven) | `bmad-method:bmad-prd` |
+| 25 | "deploy fitur baru ke prod untuk app GAS yang udah live" | `ship-internal` |
 
 ## Flow scenarios
 
@@ -36,7 +43,7 @@ Give the subagent every team SKILL.md, the README, and one scenario. Ask it to w
 3. **Legacy GAS app.** An existing Apps Script app with a bug and a new feature request. Starts at stage 4 for the bug and stage 3 for the feature, with no `## Catatan proyek` yet.
 4. **No project folder.** Scenario 1, stages 1 to 3 only, on claude.ai: every output must come back as a file for the user, and shell steps as a guide.
 
-When a change adds a project type, add a scenario for it here.
+When a change adds a project type, add a scenario for it here, and routing prompts for it (build, deploy, test, go-live) in the table above.
 
 ## Subagent brief (template)
 
