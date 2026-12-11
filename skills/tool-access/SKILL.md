@@ -5,13 +5,20 @@ description: Prove that a robot can reach an internal web tool (for example Food
 
 # Tool access (stage 2: Akses tool)
 
+Most automation projects die on access, not on code: no account, no API, a login that expires every hour, or no approval. This stage finds that out in a day, before a PRD is written around a tool the robot cannot reach.
+
+Language: talk to the user in Bahasa Indonesia, short and plain. Everything people read (briefs, reports, guides, approval requests, runbooks) is in Bahasa Indonesia: short sentences, one idea each. Keep tool names, status values, column names, commands and errors exactly as the system writes them. Also keep URLs, endpoints and cookie names exact.
+
+## Inputs
+
+**No project folder** (for example on claude.ai): give each output (the `## Catatan proyek` section, docs, tests, code) as a complete file for the user to save, and ask them to upload or paste it at the next stage. Steps that need a shell (`clasp push`, git, scripts) become a numbered guide the user runs; ask them to paste back the result line, and check it.
+
+- `docs/brief.md` (stage 1): the tools marked "perlu izin" and the first task.
+- The `## Catatan proyek` section of CLAUDE.md (line **Jenis proyek**), spike files already in `spikes/`, and memory.
+
 Skip this stage when the project touches no internal tool (for example a SMART chat agent on its own knowledge base, or a pipeline on the team's own sheets). A Chrome extension still needs this stage: the tool owner must agree, and the extension's permissions go into the approval request. Decide its run mode first, because it changes steps 3 to 5:
 - **helper:** a person clicks it while working, in their own signed-in session. No robot account and no session export; the approval lists who may install it.
 - **unattended:** it works a queue on its own, in a dedicated robot account's own Chrome profile on an always-on machine. The session stays in that profile (no `storage_state` export). Steps 3 and 5 apply as for any robot, without the export.
-
-Most automation projects die on access, not on code: no account, no API, a login that expires every hour, or no approval. This stage finds that out in a day, before a PRD is written around a tool the robot cannot reach.
-
-Talk to the user in Bahasa Indonesia, short and plain. Everything people read (findings, approval request) is in Bahasa Indonesia; keep tool names, URLs, endpoints, cookie names and errors exact.
 
 ## Ground rules (never break these)
 
@@ -33,7 +40,7 @@ Spike one tool at a time. A second tool gets its own spike file.
 
 ## 2. Spike the tool
 
-Work in the user's own signed-in Chrome (claude-in-chrome or browser-use; or Playwright `connect_over_cdp` on a debug port). Answer each question and note the evidence:
+Work in the user's own signed-in Chrome (claude-in-chrome or browser-use; or Playwright `connect_over_cdp` on a debug port). No browser tools in this session: guide the user through DevTools > Network, ask them to paste the request lines with cookie and token values removed, and turn step 3 into a script the user runs and whose `RESULT` line they paste back. Answer each question and note the evidence:
 
 1. **Login type:** Google SSO, own password, MFA (which kind)? What happens when the session ends: bounce to SSO, error page, silent logout?
 2. **Session lifetime:** which cookies matter, their expiry, and what renews them (any request, a refresh endpoint, a new SSO round trip). If you can, leave a session idle and check again later.
@@ -85,4 +92,4 @@ The gate passes only when both are true:
 - login and one action are proven on the dummy entity (step 3), and
 - written approval from security and the tool owner exists (step 4).
 
-Record the result in the `## Catatan proyek` section of the project's CLAUDE.md, lines **Akses tool** (tool, route, robot account, where the session is stored), **Izin** (approval date and approver), **Dummy** (entity and how to recreate it), **Aksi terlarang** and **Penerima alert**, and in memory. Add to lines **Dummy**, **Aksi terlarang** and **Penerima alert** per tool; never remove what an earlier stage wrote. If this stage adds a tool to a project that had none (for example a chat agent that now creates tickets), update line **Jenis proyek** to list all types (for example `smart-agent-chat + smart-agent-tool`); later stages pick their steps from it. If the section is missing, create it with these lines: Jenis proyek, Sistem lama, Brief, Akses tool, Izin, Dummy, Aksi terlarang, Penerima alert, PRD, Desain, Security review, Deploy, Tes, E2E, Go-live, Hal terbuka (unknown values as `[BELUM]`; lines for a stage that does not apply as `tidak perlu` with the reason, for example "Akses tool: tidak perlu, tidak ada tool internal"). Next stage: `prd-gas-internal` or `bmad-method:bmad-prd` (stage 3), with the spike files (`spikes/00-findings.md` (and `spikes/NN-<tool>.md` for each further tool)) as input. Give `bmad-method:bmad-prd` the same instruction `usecase-brainstorm` gives it: read `docs/brief.md` and the findings, save or update `docs/prd.md`, and record line **PRD** after written approval. Then `ship-internal` (stage 4).
+Record the result in the `## Catatan proyek` section of the project's CLAUDE.md, lines **Akses tool** (tool, route, robot account, where the session is stored), **Izin** (approval date and approver), **Dummy** (entity and how to recreate it), **Aksi terlarang** and **Penerima alert**, and in memory. Add to lines **Dummy**, **Aksi terlarang** and **Penerima alert** per tool; never remove what an earlier stage wrote. If this stage adds a tool to a project that had none (for example a chat agent that now creates tickets), update line **Jenis proyek** to list all types (for example `smart-agent-chat + smart-agent-tool`); later stages pick their steps from it. If the section is missing, create it with these lines: Jenis proyek, Sistem lama, Brief, Akses tool, Izin, Dummy, Aksi terlarang, Penerima alert, PRD, Desain, Security review, Deploy, Tes, E2E, Go-live, Hal terbuka (unknown values as `[BELUM]`; lines for a stage that does not apply as `tidak perlu` with the reason, for example "Akses tool: tidak perlu, tidak ada tool internal"). Next stage: `prd-gas-internal` or `bmad-method:bmad-prd` (stage 3), with the spike files (`spikes/00-findings.md` (and `spikes/NN-<tool>.md` for each further tool)) as input. Give `bmad-method:bmad-prd` the same instruction `usecase-brainstorm` gives it (if it is missing, write the PRD with the 13 Final PRD sections of `prd-gas-internal`): read `docs/brief.md` and the findings, save or update `docs/prd.md`, and record line **PRD** after written approval. Then `ship-internal` (stage 4).

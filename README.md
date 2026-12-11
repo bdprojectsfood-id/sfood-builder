@@ -26,7 +26,7 @@ Skill ini memanggil skill dari plugin lain. Pasang yang dipakai tim:
 - `engineering`, `design`, `product-management`
 - opsional: `caveman`, `context-mode`
 
-Kalau satu plugin tidak terpasang, skill tetap jalan dan mengerjakan langkah itu sendiri.
+Kalau satu plugin tidak terpasang, skill mengerjakan langkah itu sendiri atau memberi panduan untuk Anda. Pengecualian: agent SMART butuh akses SMART (skill `smart-platform` atau MCP SMART). Tanpa itu, skill hanya menyiapkan isi dan panduan klik di web SMART. Di claude.ai tanpa folder proyek, setiap hasil diberikan sebagai file untuk Anda simpan dan unggah lagi di tahap berikutnya.
 
 `prd-gas-internal` adalah versi tim dari `prd-for-gas`, khusus app internal kantor. `prd-for-gas` dari plugin lain tetap dipakai untuk app umum di luar kantor. Keduanya boleh terpasang bersamaan karena namanya berbeda.
 
@@ -72,3 +72,17 @@ Langkah yang harus dikerjakan orang ditulis sebagai panduan di folder `guides/`,
 ## Mengubah skill
 
 Ubah `skills/<nama>/SKILL.md`, naikkan `version` di `.claude-plugin/plugin.json`, buat ulang zip, lalu commit. Instruksi skill ditulis dalam bahasa Inggris; semua yang dibaca orang dalam bahasa Indonesia.
+
+## Struktur standar SKILL.md
+
+Semua skill di plugin ini memakai urutan yang sama. Skill baru juga mengikuti urutan ini.
+
+1. Frontmatter: `name` (sama dengan nama folder) dan `description` (apa yang dikerjakan, tahap berapa, lalu "Use it whenever ..." dengan kata pemicu).
+2. Judul: `# <Nama> (stage N: <Tahap>)`.
+3. Satu atau dua kalimat tujuan.
+4. Baris bahasa yang sama di semua skill: `Language: talk to the user in Bahasa Indonesia, ...`.
+5. `## Inputs`: baris Catatan proyek dan file yang dibaca.
+6. `## Ground rules`: opsional, hanya untuk larangan keras.
+7. Langkah bernomor `## 1.` dan seterusnya. Bagian (Part A/B) atau mode boleh, kalau isinya memang begitu.
+8. `## Gate and hand off`: syarat lulus, baris Catatan proyek yang diisi, tahap berikutnya.
+9. Opsional, selalu sesudah gate: `## After go-live ...` atau `## When things break`.

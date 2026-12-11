@@ -1,6 +1,6 @@
 ---
 name: test-and-demo
-description: Prove a deployed internal automation works end to end and show it to stakeholders. Part A runs an end-to-end test through the real entry point (web form, portal, sheet) to the final system of record (for example Food Admin) on dummy data the skill creates, labels and tracks, with evidence in Bahasa Indonesia. Part B prepares a live demo - health check, demo and rehearsal files, dry run, and a step-by-step guide page in simple Bahasa Indonesia for a presenter who does not know the project. Stage 5 (Uji dan demo) of the team flow. Use it whenever the user says "test end to end", "uji E2E", "coba dari awal sampai akhir", "bikin data dummy", "pastikan jalan di prod", "demo", "live demo", "presentasi ke bos", "panduan demo", "siapin demo", or asks if a system is ready to show, even if they only say "test".
+description: Prove a deployed internal automation works end to end and show it to stakeholders. Part A runs an end-to-end test through the real entry point (web form, portal, sheet) to the final system of record (for example Food Admin) on dummy data the skill creates, labels and tracks, with evidence in Bahasa Indonesia. Part B prepares a live demo - health check, demo and rehearsal files, dry run, and a step-by-step guide page in simple Bahasa Indonesia for a presenter who does not know the project. Stage 5 (Uji dan demo) of the team flow. Use it whenever the user says "test end to end", "uji E2E", "coba dari awal sampai akhir", "bikin data dummy", "pastikan jalan di prod", "demo", "live demo", "presentasi ke bos", "panduan demo", "siapin demo", or asks if a system is ready to show, even if they only say "test" about an internal automation.
 ---
 
 # Test and demo (stage 5: Uji dan demo)
@@ -11,17 +11,23 @@ Two jobs that share the same dummy data and the same safety rules:
 
 Run A before B. A demo of an untested flow is a gamble.
 
-Write plans, reports and guides in Bahasa Indonesia. Keep status values, column names, UI labels and IDs exactly as the system writes them.
+Language: talk to the user in Bahasa Indonesia, short and plain. Everything people read (briefs, reports, guides, approval requests, runbooks) is in Bahasa Indonesia: short sentences, one idea each. Keep tool names, status values, column names, commands and errors exactly as the system writes them. Keep UI labels and IDs exactly as the app shows them.
 
-## 1. Safety boundary (both parts)
+## Inputs
+
+**No project folder** (for example on claude.ai): give each output (the `## Catatan proyek` section, docs, tests, code) as a complete file for the user to save, and ask them to upload or paste it at the next stage. Steps that need a shell (`clasp push`, git, scripts) become a numbered guide the user runs; ask them to paste back the result line, and check it.
 
 - Find the dummy entities on line **Dummy** of the `## Catatan proyek` section in CLAUDE.md (also `spikes/00-findings.md` (and `spikes/NN-<tool>.md` for each further tool) and PRD section on acceptance tests, `docs/prd.md`): a test store, test merchant, test promotion, test sheet. Only these may be touched. If none is recorded, stop and ask the user to create one, then record it on line **Dummy**. Do not test on a real entity.
 - Take the scenarios from the PRD's acceptance test section (`docs/prd.md`) as the starting list; add the ones below that it misses.
+- Lines **Jenis proyek** (which entry point applies, below) and **Deploy** (the version under test, with its sha256 when the stack has one).
+
+## Ground rules (both parts)
+
 - Use values that cause no real change (for example the dummy store's current price), so an upload changes nothing even if it succeeds.
 - List the forbidden actions (Confirm on a conflict, delete a task) and never do them.
 - If the system is in production and emails real people, check who receives test emails. Use the tester's own account as the submitter.
 
-## The entry point depends on the project type
+## Entry point by project type
 
 - **web-app-gas:** the web form or portal, then the sheet or system of record. For a job started by a time trigger (for example a monthly invoice run), run its handler once by hand, or with a one-off test trigger, on the dummy entity only, then read its output (sheet row, PDF, email to the tester).
 - **chrome-extension:** the extension's own button or queue row in the real tool (a dummy entity), then the tool's result page. Test in a clean Chrome profile.
@@ -125,7 +131,7 @@ Layout (chosen by the user, option C): two columns on a wide screen.
 - **Left, scrolls:** header (title, date, start-before time, duration, "x dari N langkah selesai"), three tabs (Sebelum, Saat demo, Sesudah), then the step cards. Each card shows number, title, the Tempat/Akun/Perlu tahu box, "Hasil yang benar", "Ucapkan", and a tick box (44 px target). The first unticked step gets a blue outline and the label "Sekarang"; done steps fade and show a check mark.
 - **Right, fixed panel (about 360 px), never scrolls away:** the timer (large clock, message that changes with time, clock times for each milestone, Mulai timer button, turns red at the backup point); the demo files with one Salin link button each (DITOLAK, UTAMA, CADANGAN); the "Ada masalah?" list.
 - Narrow screen (under about 900 px): the panel moves above the steps.
-- Reference: `guides/panduan-pasang-plugin.html` in the sfood-automation plugin is a working page in this layout (step cards, fixed panel with Salin buttons, "Ada masalah?", localStorage ticks). Add the timer and the three tabs for a demo.
+- Reference (only when the plugin folder is available; the layout above is complete without it): `guides/panduan-pasang-plugin.html` in the sfood-automation plugin is a working page in this layout (step cards, fixed panel with Salin buttons, "Ada masalah?", localStorage ticks). Add the timer and the three tabs for a demo.
 
 Interaction details: copy buttons use the Clipboard API inside the click handler with a textarea fallback and a short "Tersalin" confirmation; links open in a new tab; tick boxes and the timer start time are kept in localStorage with try/catch; every value inserted into HTML is escaped.
 

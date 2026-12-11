@@ -1,13 +1,19 @@
 ---
 name: usecase-brainstorm
-description: Brainstorm automation or app use cases that fit the access and capabilities the user ALREADY has (connectors, MCP servers, internal tools, robot accounts, SMART agents, Apps Script, Sheets), rank them, and turn the chosen one into a one-page brief in Bahasa Indonesia, then hand off to tool-access or the PRD skill. Stage 1 (Ide) of the team flow. Use this whenever the user asks "what can we build", "use case apa yang bisa", "ide otomasi", "brainstorm", wants to know what is possible with their current tools, or starts a new project idea, even if they don't say "brainstorm".
+description: Brainstorm automation or app use cases that fit the access and capabilities the user ALREADY has (connectors, MCP servers, internal tools, robot accounts, SMART agents, Apps Script, Sheets), rank them, and turn the chosen one into a one-page brief in Bahasa Indonesia, then hand off to tool-access or the PRD skill. Stage 1 (Ide) of the team flow. Use this whenever the user asks "what can we build", "use case apa yang bisa", "ide otomasi", "brainstorm otomasi", wants to know what is possible with their current tools, or starts a new office or internal automation idea, even if they don't say "brainstorm". Not for consumer, startup or product-feature ideas.
 ---
 
 # Use-case brainstorm (stage 1: Ide)
 
 The goal is ideas the user can really ship next week with what they have today, not a wish list. Most failed projects die on access (no account, no API, no approval), so check access before you get excited about value.
 
-Write everything the user reads in Bahasa Indonesia: short sentences, one idea each, plain words. Keep technical names (tool names, column names, errors) as they are.
+Language: talk to the user in Bahasa Indonesia, short and plain. Everything people read (briefs, reports, guides, approval requests, runbooks) is in Bahasa Indonesia: short sentences, one idea each. Keep tool names, status values, column names, commands and errors exactly as the system writes them.
+
+## Inputs
+
+**No project folder** (for example on claude.ai): give each output (the `## Catatan proyek` section, docs, tests, code) as a complete file for the user to save, and ask them to upload or paste it at the next stage. Steps that need a shell (`clasp push`, git, scripts) become a numbered guide the user runs; ask them to paste back the result line, and check it.
+
+This is the first stage; nothing earlier is required. Read what exists: the project's CLAUDE.md (and its `## Catatan proyek` section, if the project already has one), memory, and the connectors and tools this session can see (step 1 lists them).
 
 ## 1. Take stock of capabilities first
 
@@ -62,7 +68,7 @@ Keep facts the user gave exactly; where two facts conflict, say so in one line i
 
 Do not write the PRD here. The PRD belongs to stage 3 (`prd-gas-internal`, or `bmad-method:bmad-prd` for non-Apps-Script projects), after access is proven.
 
-## 5. Deliver and hand off
+## 5. Deliver the brief and start the project record
 
 Publish the brainstorm and the brief as a page or doc the user can share (an artifact if the session can publish one), and always save the brief as `docs/brief.md` in the project folder (create the folder if needed); later stages read it there.
 
@@ -92,7 +98,9 @@ Every later stage reads and writes one section in the project's CLAUDE.md, so it
 
 A stage that does not apply writes `tidak perlu` with the reason (for example "Akses tool: tidak perlu, tidak ada tool internal"), never leaves it blank.
 
-End with the next step:
+## Gate and hand off
+
+Stage 1 passes when the user has picked one idea, `docs/brief.md` holds the brief with a project type, and the `## Catatan proyek` section exists with the stage 1 lines filled. Then name the next step:
 - If the brief needs any internal tool marked "perlu izin" or not yet proven (types chrome-extension and smart-agent-tool always do), the next step is `tool-access` (stage 2). Types without an internal tool (smart-agent-chat, pipeline-python on own data) skip stage 2; write `tidak perlu` with the reason on lines **Akses tool** and **Izin**.
-- Stage 3: `prd-gas-internal` for web-app-gas; `bmad-method:bmad-prd` for every other type. Any project with screens (web-app-gas, an extension popup, a page people use) also gets `bmad-method:bmad-ux`, which writes `DESIGN.md` and `EXPERIENCE.md`; stage 4 builds and reviews the screens against them. When handing to `bmad-method:bmad-prd`, tell it to read `docs/brief.md` and the spike files (`spikes/00-findings.md`, `spikes/NN-<tool>.md`, if present), to save the PRD as `docs/prd.md` (on a later change, add a dated section "Perubahan YYYY-MM-DD" instead of rewriting the approved PRD), and to include: the success measures; robot steps with the route from stage 2, retries and the `Needs attention`, `NEED_HUMAN` and `UI_CHANGED` outcomes; the forbidden actions; the alert recipients (agreed in writing by the Ops owner); the channel users reach it through (for example a SeaTalk bot); and E2E acceptance scenarios on the dummy entity (defining the dummy when stage 2 was skipped). After the user approves the PRD in writing, record lines **PRD** and **Desain** (plus **Dummy**, **Aksi terlarang** and **Penerima alert** when stage 2 was skipped) in `## Catatan proyek`, then go to stage 4. `prd-gas-internal` records these itself.
+- Stage 3: `prd-gas-internal` for web-app-gas; `bmad-method:bmad-prd` for every other type. Any project with screens (web-app-gas, an extension popup, a page people use) also gets `bmad-method:bmad-ux`, which writes `DESIGN.md` and `EXPERIENCE.md`; stage 4 builds and reviews the screens against them. When handing to `bmad-method:bmad-prd`, tell it to read `docs/brief.md` and the spike files (`spikes/00-findings.md`, `spikes/NN-<tool>.md`, if present), to save the PRD as `docs/prd.md` (on a later change, add a dated section "Perubahan YYYY-MM-DD" instead of rewriting the approved PRD), and to include: the success measures; robot steps with the route from stage 2, retries and the `Needs attention`, `NEED_HUMAN` and `UI_CHANGED` outcomes; the forbidden actions; the alert recipients (agreed in writing by the Ops owner); the channel users reach it through (for example a SeaTalk bot); and E2E acceptance scenarios on the dummy entity (defining the dummy when stage 2 was skipped). After the user approves the PRD in writing, record lines **PRD** and **Desain** (plus **Dummy**, **Aksi terlarang** and **Penerima alert** when stage 2 was skipped) in `## Catatan proyek`, then go to stage 4. `prd-gas-internal` records these itself. If `bmad-method:bmad-prd` is not installed, write the PRD yourself with the 13 sections of the Final PRD in `prd-gas-internal`, leaving out the Apps Script-only parts.
 - Stage 4: `ship-internal` for all types; it adds `smart-autonomous-agent` for the two SMART types and `web-automation-builder` for chrome-extension.

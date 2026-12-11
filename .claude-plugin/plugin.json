@@ -1,6 +1,6 @@
 {
   "name": "sfood-automation",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Team skills for internal automation projects, from idea to 24/7 operation: usecase-brainstorm, tool-access, prd-gas-internal, ship-internal, smart-autonomous-agent, test-and-demo, golive-ops.",
   "keywords": ["automation", "apps-script", "smart-agent", "chrome-extension", "workflow"]
 }

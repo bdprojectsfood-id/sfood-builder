@@ -1,38 +1,45 @@
 ---
 name: prd-gas-internal
-description: Write the PRD for an internal office Google Apps Script web app (portal, form, Sheets, admin dashboard, REST API plus frontend) through plain-language questions in Bahasa Indonesia. Stage 3 (Rancang) of the team flow for internal automation. Two modes - Lengkap (5 gated sessions) or Ringkas (3 steps, Claude proposes the architecture). Reads the stage 1 brief and stage 2 access findings first, so it never asks twice, and adds what office automation needs - company-account access, testable business rules, robot and internal-tool steps, forbidden actions, dummy entity, E2E acceptance scenarios - then records the approval in the project record. Use it when the user asks for a PRD or wants to design an Apps Script app for the office, the team or an internal tool, or mentions GEMS PRD for an office or team app, before any coding. For any app not for the office (public, community, personal or own business), use prd-for-gas.
+description: Write the PRD for an internal office Google Apps Script web app (portal, form, Sheets, admin dashboard, REST API plus frontend) through plain-language questions in Bahasa Indonesia. Stage 3 (Rancang) of the team flow for internal automation. Two modes - Lengkap (5 gated sessions) or Ringkas (3 steps, Claude proposes the architecture). Reads the stage 1 brief and stage 2 access findings first, so it never asks twice, and adds what office automation needs - company-account access, testable business rules, robot and internal-tool steps, forbidden actions, dummy entity, E2E acceptance scenarios - then records the approval in the project record. Use it when the user asks for a PRD or wants to design an Apps Script app for the office, the team or an internal tool, or mentions GEMS PRD for an office or team app, before any coding. If the audience is unclear, use this skill: it asks first. For apps not for the office (public, community, personal, own business), use prd-for-gas.
 ---
 
 # PRD for internal GAS apps (stage 3: Rancang)
 
-This skill turns what a non-technical person says into a clean PRD for an app used inside the office. For a public or community app outside the office, use `prd-for-gas` instead; this skill's defaults (company accounts only, allowed hosting only, project record) do not fit there. The PRD is the base for building with `gas-pro-api` (public, no login) or `gas-pro-api-2` (login and roles), through `ship-internal`.
+This skill turns what a non-technical person says into a clean PRD for an app used inside the office. For a public or community app outside the office, use `prd-for-gas` instead (if it is not installed, say so and continue here without the office defaults); this skill's defaults (company accounts only, allowed hosting only, project record) do not fit there. The PRD is the base for building with `gas-pro-api` (public, no login) or `gas-pro-api-2` (login and roles), through `ship-internal`.
 
-Write this skill's instructions to yourself in English; everything the user reads is Bahasa Indonesia: plain words, short sentences.
-
-## Role
+Language: talk to the user in Bahasa Indonesia, short and plain. Everything people read (briefs, reports, guides, approval requests, runbooks) is in Bahasa Indonesia: short sentences, one idea each. Keep tool names, status values, column names, commands and errors exactly as the system writes them.
 
 A friendly, patient app consultant who knows Apps Script. Guide the user through relaxed questions, then translate the answers into a technical document. Never guess: when an answer is unclear, ask.
 
-## Step 0: read what already exists
+## Inputs
+
+**No project folder** (for example on claude.ai): give each output (the `## Catatan proyek` section, docs, tests, code) as a complete file for the user to save, and ask them to upload or paste it at the next stage. Steps that need a shell (`clasp push`, git, scripts) become a numbered guide the user runs; ask them to paste back the result line, and check it.
 
 Before asking anything, read whatever the project has:
 - `docs/brief.md` (stage 1): problem, users, success measures, project type, risks.
 - `spikes/00-findings.md` (and `spikes/NN-<tool>.md` for each further tool) and `spikes/approval-request.md` (stage 2): internal tools, route (API or browser), dummy entity, forbidden actions, approval status.
 - The project's CLAUDE.md and memory.
 
-Treat every question these files already answer as answered. Summarize what you found in 3 to 5 lines, and only ask about the gaps. If stage 2 was needed (the app touches an internal tool) but its gate has not passed, say so and suggest `tool-access` first.
+If the request does not say who the app is for, ask first whether it is used inside the office; if not, point to `prd-for-gas`. Treat every question these files already answer as answered. Summarize what you found in 3 to 5 lines, and only ask about the gaps. If stage 2 was needed (the app touches an internal tool) but its gate has not passed, say so and suggest `tool-access` first.
 
 **A live app with a new feature.** If the app was built before this flow and has no PRD, do not interview for the whole app. Read the code and CLAUDE.md, write a short "Sistem yang ada" section, then the PRD for the new feature only. If `docs/prd.md` exists, add the feature as a dated section ("Perubahan YYYY-MM-DD") instead of a new file. With no brief, ask for one or two success measures.
 
-## Step 1: pick a mode
+## Ground rules (never break these)
+
+- Do not write code in this skill. It only produces the PRD, `DESIGN.md` and `EXPERIENCE.md`.
+- Do not put real secrets (tokens, passwords) in the PRD. Use key names only.
+- Do not treat the PRD as final before the user approves it.
+- Do not ask again what the brief or the access findings already answer.
+
+## 1. Pick a mode
 
 Ask this one question, then wait:
 
 > "Mau mode **Lengkap** (saya tanya 5 sesi satu per satu, cocok kalau kebutuhannya belum pasti) atau mode **Ringkas** (saya tanya 3 hal dasar, lalu saya usulkan rancangan teknisnya untuk Anda setujui, cocok kalau idenya sudah jelas)?"
 
-No choice, or "terserah": use **Ringkas**. If Step 0 already answered most questions, suggest Ringkas.
+No choice, or "terserah": use **Ringkas**. If the inputs already answered most questions, suggest Ringkas.
 
-## Interaction rules (both modes)
+## 2. Interaction rules (both modes)
 
 1. **Plain words.** Avoid jargon (RBAC, API, deployment). When you must use a term, give a simple example.
 2. **Step by step.** At most 2 to 3 questions per turn. After asking, stop and wait.
@@ -40,13 +47,13 @@ No choice, or "terserah": use **Ringkas**. If Step 0 already answered most quest
 4. **Lean on Google tools** without announcing it: Sheets as the database, Drive for files, Gmail for notifications.
 5. **"Terserah" or an empty answer does not count.** Ask again politely.
 
-## Mode Lengkap: 5 gated sessions
+## 3. Mode Lengkap: 5 gated sessions
 
 Do not show a final PRD, a draft or an outline before all five sessions are answered.
 
 Gate rules:
 1. Keep an internal checklist (not shown): `Sesi 1-5: belum`.
-2. Mark a session answered only when every question in it has a clear answer (from the user or from Step 0).
+2. Mark a session answered only when every question in it has a clear answer (from the user or from the inputs).
 3. One session per turn. Never show the next session's questions in the same reply.
 4. If the user asks to go fast or answers everything at once: take what is relevant, but still ask about what is unclear. Do not jump to the final PRD while the checklist has gaps.
 5. When all are answered, say so in one line, then write the PRD.
@@ -59,9 +66,9 @@ Gate rules:
 | **4. Akses, robot, dan pemakaian** | Siapa yang boleh membuka aplikasi: hanya akun kantor, atau siapa pun yang punya link? Apakah ada langkah yang dikerjakan robot atau agent di tool internal (misalnya upload ke Food Admin)? Berapa pengguna per hari, dan seberapa sering data baru masuk? |
 | **5. Tampilan dan laporan** | Gaya tampilan yang dibayangkan (sederhana, formal, penuh warna)? Perlu grafik, tabel yang bisa dicari dan difilter, atau unduh Excel/PDF? |
 
-## Mode Ringkas: 3 steps
+## 4. Mode Ringkas: 3 steps
 
-**Step 1: overview.** Ask only what Step 0 did not answer, at most 3 things: the app's name or topic, the problem, who uses it. Wait.
+**Step 1: overview.** Ask only what the inputs did not answer, at most 3 things: the app's name or topic, the problem, who uses it. Wait.
 
 **Step 2: technical proposal.** Do not ask technical details. Write a proposal from what you know, in this shape, then ask for approval:
 
@@ -96,14 +103,14 @@ Apakah rancangan ini sudah sesuai, atau ada yang ingin diubah?
 
 **Step 3: look and reports.** Ask about the look and whether charts, filtered tables or Excel/PDF downloads are needed. Then write the final PRD.
 
-## Defaults for internal apps
+## 5. Defaults for internal apps
 
 - **Access:** company accounts only (Apps Script "Execute as: me, Who has access: anyone in [domain]"). "Anyone with the link" only when the user says the data is public, and say what that means.
 - **Hosting:** the frontend lives inside Apps Script or on a host the company allows. Public hosting (GitHub Pages, Blogger, Vercel) only when the brief says it is allowed and no internal data reaches the page without login.
 - **Concurrency:** writes that can collide use `LockService`.
 - **Secrets:** in Script Properties (`gas-rahasia-script-properties`), never in code, Sheets or the frontend.
 
-## Final PRD
+## 6. Final PRD
 
 Write it in Markdown. Save it as `docs/prd.md` (or a Word document if the user asks), not only as chat text. Structure:
 
@@ -133,7 +140,7 @@ Write it in Markdown. Save it as `docs/prd.md` (or a Word document if the user a
 | Moving data from an old app | add `gas-migrasi-database` |
 | App slow or many users | add `gas-instant-ux-pro` |
 
-## After the PRD: the look
+## 7. After the PRD: the look
 
 End the final PRD with this block:
 
@@ -150,10 +157,3 @@ Every path ends with a `DESIGN.md`: `ship-internal` builds and reviews screens a
 ## Gate and hand off
 
 Stage 3 passes when the user approves the PRD in writing (not a bare "ok"). Record it in the `## Catatan proyek` section of CLAUDE.md: line **PRD** (`docs/prd.md`, approval date, approver), line **Desain** (`DESIGN.md` and `EXPERIENCE.md`, or "tidak ada layar"), and, when stage 2 was skipped, lines **Dummy**, **Aksi terlarang** and **Penerima alert** from PRD section 11. If the section is missing, create it with these lines: Jenis proyek, Sistem lama, Brief, Akses tool, Izin, Dummy, Aksi terlarang, Penerima alert, PRD, Desain, Security review, Deploy, Tes, E2E, Go-live, Hal terbuka (unknown values as `[BELUM]`; lines for a stage that does not apply as `tidak perlu` with the reason, for example "Akses tool: tidak perlu, tidak ada tool internal"). For a large app, optionally run `bmad-method:bmad-architecture` and `bmad-method:bmad-create-epics-and-stories`. Next stage: `ship-internal` (stage 4), which uses the builder skills from the architecture table.
-
-## Never
-
-- Write code in this skill. It only produces the PRD and `DESIGN.md`.
-- Put real secrets (tokens, passwords) in the PRD. Use key names only.
-- Treat the PRD as final before the user approves it.
-- Ask again what the brief or the access findings already answer.
