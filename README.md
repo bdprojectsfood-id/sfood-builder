@@ -23,15 +23,34 @@ Skill ini memanggil skill dari plugin lain. Pasang yang dipakai tim:
 - `smart-platform` (semua `smart-agentv2-*`)
 - skill `gas-*`, `prd-to-wireframe`, `wireframe-to-uiux`, `web-automation-builder`
 
-`prd-for-gas` sudah ikut di plugin ini. Kalau Anda sudah punya `prd-for-gas` dari tempat lain, cukup pakai salah satu, supaya tidak ada dua skill yang sama.
-
-## Panduan langkah manual
-
-Langkah yang harus dikerjakan orang ditulis sebagai panduan di folder `guides/`, dengan layout yang sama: kartu langkah di kiri, panel salin dan "Ada masalah?" di kanan. Panduan pertama: `guides/panduan-pasang-plugin.html`.
 - `engineering`, `design`, `product-management`
 - opsional: `caveman`, `context-mode`
 
 Kalau satu plugin tidak terpasang, skill tetap jalan dan mengerjakan langkah itu sendiri.
+
+`prd-for-gas` sudah ikut di plugin ini. Kalau Anda sudah punya `prd-for-gas` dari tempat lain, cukup pakai salah satu, supaya tidak ada dua skill yang sama.
+
+## Catatan proyek dan file tiap tahap
+
+Semua skill membaca dan menulis satu bagian tetap di `CLAUDE.md` proyek: `## Catatan proyek`. Tahap 1 membuatnya. Kalau proyek mulai dari tahap lain, skill pertama yang jalan yang membuatnya. Setiap tahap hanya mengisi barisnya sendiri. Baris yang tidak berlaku diisi `tidak perlu` dengan alasannya.
+
+| Baris | File | Diisi di tahap |
+|---|---|---|
+| Jenis proyek, Sistem lama, Brief | `docs/brief.md` | 1 (tahap 2 menambah jenis kalau ada tool baru) |
+| Akses tool, Izin | `spikes/00-findings.md`, `spikes/approval-request.md` | 2 |
+| Dummy, Aksi terlarang, Penerima alert | (di catatan) | 2, atau 3 kalau tahap 2 dilewati |
+| PRD, Desain | `docs/prd.md`, `DESIGN.md`, `EXPERIENCE.md` | 3 |
+| Security review, Deploy | (di catatan) | 4 |
+| Tes | `tests/smoke/`, `tests/agent-eval/` | 4-5 |
+| E2E | `docs/e2e-report.md` | 5 |
+| Go-live | `docs/cutover.md`, `docs/runbook-ops.md` | 6 |
+| Hal terbuka | (di catatan) | semua |
+
+Setelah go-live: bug dan perubahan kecil kembali ke tahap 4. Fitur baru kembali ke tahap 3. Tool atau aksi robot baru kembali ke tahap 2.
+
+## Panduan langkah manual
+
+Langkah yang harus dikerjakan orang ditulis sebagai panduan di folder `guides/`, dengan layout yang sama: kartu langkah di kiri, panel salin dan "Ada masalah?" di kanan. Panduan pertama: `guides/panduan-pasang-plugin.html`.
 
 ## Cara pasang
 

@@ -15,17 +15,18 @@ Write plans, reports and guides in Bahasa Indonesia. Keep status values, column 
 
 ## 1. Safety boundary (both parts)
 
-- Find the dummy entities in the project rules (CLAUDE.md, `spikes/00-findings.md`): a test store, test merchant, test promotion. Only these may be touched. If none exists, stop and ask the user to create one. Do not test on a real entity.
+- Find the dummy entities on line **Dummy** of the `## Catatan proyek` section in CLAUDE.md (also `spikes/00-findings.md` (and `spikes/NN-<tool>.md` for each further tool) and PRD section on acceptance tests, `docs/prd.md`): a test store, test merchant, test promotion, test sheet. Only these may be touched. If none is recorded, stop and ask the user to create one, then record it on line **Dummy**. Do not test on a real entity.
+- Take the scenarios from the PRD's acceptance test section (`docs/prd.md`) as the starting list; add the ones below that it misses.
 - Use values that cause no real change (for example the dummy store's current price), so an upload changes nothing even if it succeeds.
 - List the forbidden actions (Confirm on a conflict, delete a task) and never do them.
 - If the system is in production and emails real people, check who receives test emails. Use the tester's own account as the submitter.
 
 ## The entry point depends on the project type
 
-- **web-app-gas:** the web form or portal, then the sheet or system of record.
+- **web-app-gas:** the web form or portal, then the sheet or system of record. For a job started by a time trigger (for example a monthly invoice run), run its handler once by hand, or with a one-off test trigger, on the dummy entity only, then read its output (sheet row, PDF, email to the tester).
 - **chrome-extension:** the extension's own button or queue row in the real tool (a dummy entity), then the tool's result page. Test in a clean Chrome profile.
 - **smart-agent-tool:** the trigger or the queue row, then the tool.
-- **smart-agent-chat:** a real chat message to the released agent, then the answer. Scenarios: normal question, question outside its scope, missing knowledge, a request for a forbidden action, a long or messy input. Judge each answer against a written expected answer. Save the questions and expected answers as the agent's eval set in `tests/agent-eval/`, so they can be rerun after every change.
+- **smart-agent-chat:** a real chat message to the released agent, through the same kind of channel users will use (the test bot or test group from stage 4), then the answer. Scenarios: normal question, question outside its scope, missing knowledge, a request for a forbidden action, a long or messy input. Judge each answer against a written expected answer. Save the questions and expected answers as the agent's eval set in `tests/agent-eval/`, so they can be rerun after every change.
 - **pipeline-python:** the scheduled run or its command, then the output file or sheet.
 
 Everything below uses "entry point" and "final sink" in this sense.
@@ -42,7 +43,11 @@ One scenario per path, each with a label like `E2E-01`:
 - file reject (the whole file is refused at the entry point, for example two dates in one file),
 - time-related cases (a future date, a cut-off time),
 - a restart or retry in the middle (the system must not repeat a finished action),
+- robot types only (chrome-extension, smart-agent-tool): **login lost**, by running the robot in a profile or with a session that is signed out; expect status `NEED_HUMAN`, an alert to the approved recipients, and no action on the tool;
+- robot types only: **page changed**, by pointing one selector or endpoint at a name that does not exist (in the test build only); expect `UI_CHANGED` with a screenshot, an alert, the item left in the queue, and no guessed click;
 - anything the latest change touched.
+
+These two failure scenarios prove the alerts Ops will depend on in `golive-ops`. Restore the session and the selector after the test, and say so in the report.
 
 For each scenario write: input, expected result at each stage, and where you will read it.
 
@@ -74,9 +79,9 @@ One table, one row per scenario: label, what it tests, expected, actual, evidenc
 - anything left in an attention state on purpose (keep it as a record unless the user says otherwise),
 - what to clean up and who does it.
 
-Save the report into the project (docs or CLAUDE.md status) and the key facts to memory.
+Save the report as `docs/e2e-report.md` (keep production sheet IDs out of it if project rules forbid committing them), set line **E2E** in the `## Catatan proyek` section (path, date, tested version with its sha256 from line **Deploy**, PASS count, accepted FAILs and who accepted them), and save the key facts to memory.
 
-Then turn the passing scenarios into a smoke test that can be rerun without you: the A2 data script, the send step, and the A4-A5 checks, in `tests/smoke/`, each run with fresh labels on the dummy entity. Keep it short (the happy path plus one reject usually), so it fits after every deploy. `ship-internal` runs it after each deploy and `golive-ops` checks it exists. If a step can only be done by hand, write it as a numbered checklist in the same folder instead. Do not fix and retest silently: report the failure first, then propose the fix (back to `ship-internal`).
+Then turn the passing scenarios into a smoke test that can be rerun without you: the A2 data script, the send step, and the A4-A5 checks, in `tests/smoke/`, each run with fresh labels on the dummy entity. Keep it short (the happy path plus one reject usually), so it fits after every deploy. `ship-internal` runs it after each deploy and `golive-ops` checks it exists. Record its path on line **Tes**. If a step can only be done by hand, write it as a numbered checklist in the same folder instead. Do not fix and retest silently: report the failure first, then propose the fix (back to `ship-internal`).
 
 ## Part B: Demo
 
@@ -132,4 +137,4 @@ After the demo, if `product-management:stakeholder-update` is available, offer a
 
 ## Gate and hand off
 
-Stage 5 passes when every E2E scenario is PASS (or each FAIL is accepted in writing by the user) and the demo is done or scheduled with a checked guide. Next stage: `golive-ops` (stage 6).
+Stage 5 passes when every E2E scenario is PASS (or each FAIL is accepted in writing by the user) and, for a new system, the demo is done or scheduled with a checked guide. A change to a system already live needs a demo only if the user asks for one. Next stage: `golive-ops` (stage 6).

@@ -5,7 +5,9 @@ description: Prove that a robot can reach an internal web tool (for example Food
 
 # Tool access (stage 2: Akses tool)
 
-Skip this stage when the project touches no internal tool (for example a SMART chat agent on its own knowledge base, or a pipeline on the team's own sheets). A Chrome extension acts as the user's own session, but it still needs this stage: the tool owner must agree, and the extension's permissions go into the approval request.
+Skip this stage when the project touches no internal tool (for example a SMART chat agent on its own knowledge base, or a pipeline on the team's own sheets). A Chrome extension still needs this stage: the tool owner must agree, and the extension's permissions go into the approval request. Decide its run mode first, because it changes steps 3 to 5:
+- **helper:** a person clicks it while working, in their own signed-in session. No robot account and no session export; the approval lists who may install it.
+- **unattended:** it works a queue on its own, in a dedicated robot account's own Chrome profile on an always-on machine. The session stays in that profile (no `storage_state` export). Steps 3 and 5 apply as for any robot, without the export.
 
 Most automation projects die on access, not on code: no account, no API, a login that expires every hour, or no approval. This stage finds that out in a day, before a PRD is written around a tool the robot cannot reach.
 
@@ -64,7 +66,7 @@ Produce a filled request in Bahasa Indonesia that the user can send to security 
 7. **Aksi yang dilarang:** the irreversible actions from the spike.
 8. **Uji coba:** the dummy entity and the proof from step 3.
 9. **Rollback:** how to switch the robot off and revoke its session in minutes.
-10. **Izin ekstensi** (chrome-extension only): every entry of `permissions` and `host_permissions`, each with one line on why it is needed.
+10. **Izin ekstensi** (chrome-extension only): run mode (helper or unattended), and every entry of `permissions` and `host_permissions`, each with one line on why it is needed. Write the first list from the planned work; `ship-internal` checks the final `manifest.json` against it, and any new entry needs approval again.
 
 Save it as `spikes/approval-request.md` and publish it as a page the user can share if the session can publish.
 
@@ -73,9 +75,9 @@ Save it as `spikes/approval-request.md` and publish it as a page the user can sh
 After approval (the user confirms it in writing, or pastes it):
 - A dedicated robot account, never a person's, with only the roles in the request.
 - Its own Chrome profile for the one human sign-in.
-- Session export: Playwright `storage_state` with only the cookies of the domains the tool needs (for example the tool domain plus `accounts.google.com` and `.google.com` for SSO). Fewer cookies, smaller blast radius.
+- Session export (SMART agents and scripts only; an extension keeps its session in its profile): Playwright `storage_state` with only the cookies of the domains the tool needs (for example the tool domain plus `accounts.google.com` and `.google.com` for SSO). Fewer cookies, smaller blast radius.
 - Secret storage: Apps Script uses Script Properties (`gas-rahasia-script-properties`); a SMART agent uses its `secret/` folder, filled through the gateway file upload plus the agent file write operation, never as a chat or session attachment. Delete the local copy after.
-- Google API access for the robot (Sheets, Drive, Gmail) uses an OAuth client in a GCP project the robot owns, with the token in the same secret storage.
+- Google API access for the robot (Sheets, Drive, Gmail) uses an OAuth client in a GCP project the robot owns, with the token in the same secret storage. A Chrome extension reads and writes its queue sheet with `chrome.identity` under its profile's own account, or through an Apps Script web app endpoint; never with a token pasted into the extension.
 
 ## Gate and hand off
 
@@ -83,4 +85,4 @@ The gate passes only when both are true:
 - login and one action are proven on the dummy entity (step 3), and
 - written approval from security and the tool owner exists (step 4).
 
-Record the result in the project's CLAUDE.md (tool, route, dummy entity, forbidden actions, approval date and approver) and in memory. Next stage: `prd-for-gas` or `bmad-method:bmad-prd` (stage 3), with `spikes/00-findings.md` as input.
+Record the result in the `## Catatan proyek` section of the project's CLAUDE.md, lines **Akses tool** (tool, route, robot account, where the session is stored), **Izin** (approval date and approver), **Dummy** (entity and how to recreate it), **Aksi terlarang** and **Penerima alert**, and in memory. Add to lines **Dummy**, **Aksi terlarang** and **Penerima alert** per tool; never remove what an earlier stage wrote. If this stage adds a tool to a project that had none (for example a chat agent that now creates tickets), update line **Jenis proyek** to list all types (for example `smart-agent-chat + smart-agent-tool`); later stages pick their steps from it. If the section is missing, create it with these lines: Jenis proyek, Sistem lama, Brief, Akses tool, Izin, Dummy, Aksi terlarang, Penerima alert, PRD, Desain, Security review, Deploy, Tes, E2E, Go-live, Hal terbuka (unknown values as `[BELUM]`; lines for a stage that does not apply as `tidak perlu` with the reason, for example "Akses tool: tidak perlu, tidak ada tool internal"). Next stage: `prd-for-gas` or `bmad-method:bmad-prd` (stage 3), with the spike files (`spikes/00-findings.md` (and `spikes/NN-<tool>.md` for each further tool)) as input. Give `bmad-method:bmad-prd` the same instruction `usecase-brainstorm` gives it: read `docs/brief.md` and the findings, save or update `docs/prd.md`, and record line **PRD** after written approval. Then `ship-internal` (stage 4).

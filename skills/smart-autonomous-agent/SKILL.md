@@ -20,7 +20,7 @@ Two kinds of SMART agent use this skill. Check the project type in the brief.
 | 2. Seed the session | skip | yes |
 | 3. Driver script | skip | yes |
 | 4. Deploy to the agent | yes | yes |
-| 5. Triggers and monitoring | only if it runs on a schedule | yes |
+| 5. Triggers and monitoring | daily probe (three eval questions) and summary; more only if it runs on a schedule | yes |
 | 6. Make it fast | only if slow | yes |
 | 7. Prove it end to end | yes | yes |
 
@@ -45,7 +45,7 @@ Do not store passwords, TOTP seeds or MFA backup codes to get past MFA, and do n
 ## 1. Start from a passed access gate (smart-agent-tool only)
 
 The spike, the robot account, the session export and the approval belong to the `tool-access` skill (stage 2). Before building the agent, confirm these exist; if not, run `tool-access` first:
-- `spikes/00-findings.md` with verdict **bisa** or **bisa dengan syarat** (conditions met), the API endpoints, the forbidden actions and the dummy entity.
+- `spikes/00-findings.md` (or `spikes/NN-<tool>.md` for a further tool) with verdict **bisa** or **bisa dengan syarat** (conditions met), the API endpoints, the forbidden actions and the dummy entity (also on lines **Akses tool**, **Dummy** and **Aksi terlarang** of the `## Catatan proyek` section in CLAUDE.md).
 - Written approval from security and the tool owner (required for MIS/FOMS).
 - A dedicated robot account and its exported `storage_state`, ready to upload.
 
@@ -93,4 +93,4 @@ Use the SMART agent skills (`smart-agentv2-*`) for the platform calls. Patterns 
 
 For a chat agent, send realistic messages to the released agent (see "The entry point depends on the project type" in `test-and-demo`) and compare each answer with a written expected answer. Use `smart-agentv2-session-debugging` when an answer is wrong and the cause is unclear.
 
-For a tool agent, run the flow on the dummy entity through the real entry point, from submit to final status, including a deliberate failure and a restart in the middle (the idempotency key must stop a second upload). The `test-and-demo` skill (stage 5) describes this. Record the result in the project's CLAUDE.md. Release and cutover go through `golive-ops` (stage 6).
+For a tool agent, run the flow on the dummy entity through the real entry point, from submit to final status, including a deliberate failure and a restart in the middle (the idempotency key must stop a second upload). The `test-and-demo` skill (stage 5) describes this, including the `NEED_HUMAN` and `UI_CHANGED` failure scenarios. Record the result on line **E2E** of the `## Catatan proyek` section in CLAUDE.md (report in `docs/e2e-report.md`). Release and cutover go through `golive-ops` (stage 6).

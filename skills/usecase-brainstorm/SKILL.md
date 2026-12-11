@@ -55,7 +55,8 @@ When the user picks one, turn it into a short brief, not a PRD. If `product-mana
    - **smart-agent-chat**: SMART agent that answers, reads a knowledge base or builds reports, with no login to a tool.
    - **pipeline-python**: scheduled script or pipeline.
    - A project can combine types (for example web-app-gas plus smart-agent-tool); list all.
-6. Risiko terbesar and Pertanyaan terbuka.
+6. Sistem lama: what runs today (script, sheet, manual steps), who owns it, or "tidak ada".
+7. Risiko terbesar and Pertanyaan terbuka.
 
 Keep facts the user gave exactly; where two facts conflict, say so in one line instead of picking one.
 
@@ -63,9 +64,35 @@ Do not write the PRD here. The PRD belongs to stage 3 (`prd-for-gas`, or `bmad-m
 
 ## 5. Deliver and hand off
 
-Publish the brainstorm and the brief as a page or doc the user can share (an artifact if the session can publish one), and also save the brief as `docs/brief.md` when working in a repo.
+Publish the brainstorm and the brief as a page or doc the user can share (an artifact if the session can publish one), and always save the brief as `docs/brief.md` in the project folder (create the folder if needed); later stages read it there.
+
+### Start the project record
+
+Every later stage reads and writes one section in the project's CLAUDE.md, so it never has to guess where an earlier stage put its output. Add this section (create CLAUDE.md if there is none), fill the stage 1 lines, and leave the rest as `[BELUM]`:
+
+```markdown
+## Catatan proyek
+- **Jenis proyek:** web-app-gas | chrome-extension | smart-agent-tool | smart-agent-chat | pipeline-python (tahap 1; tahap 2 menambah jenis kalau ada tool baru)
+- **Sistem lama:** yang digantikan (script, proses manual) dan pemiliknya, atau "tidak ada" (tahap 1)
+- **Brief:** docs/brief.md (tahap 1)
+- **Akses tool:** tool, rute (API/browser), akun robot, tempat sesi; spikes/00-findings.md, spikes/NN-<tool>.md (tahap 2)
+- **Izin:** tanggal, siapa yang setuju; spikes/approval-request.md (tahap 2)
+- **Dummy:** entitas uji dan cara membuatnya ulang (tahap 2; tahap 3 kalau tahap 2 dilewati)
+- **Aksi terlarang:** daftar (tahap 2; tahap 3 kalau tahap 2 dilewati)
+- **Penerima alert:** daftar (tahap 2; pemilik Ops setuju tertulis kalau tahap 2 dilewati)
+- **PRD:** docs/prd.md, disetujui tanggal, oleh siapa (tahap 3)
+- **Desain:** DESIGN.md, EXPERIENCE.md, atau "tidak ada layar" (tahap 3)
+- **Security review:** tanggal, versi, temuan, status (tahap 4)
+- **Deploy:** versi terakhir, tanggal, hasil smoke test (tahap 4)
+- **Tes:** tests/smoke/, tests/agent-eval/ (tahap 4-5)
+- **E2E:** docs/e2e-report.md, tanggal, hasil (tahap 5)
+- **Go-live:** tanggal, versi, status sistem lama, docs/cutover.md, docs/runbook-ops.md, pemilik Ops (tahap 6)
+- **Hal terbuka:** daftar (semua tahap)
+```
+
+A stage that does not apply writes `tidak perlu` with the reason (for example "Akses tool: tidak perlu, tidak ada tool internal"), never leaves it blank.
 
 End with the next step:
-- If the brief needs any internal tool marked "perlu izin" or not yet proven (types chrome-extension and smart-agent-tool always do), the next step is `tool-access` (stage 2). Types without an internal tool (smart-agent-chat, pipeline-python on own data) skip stage 2.
-- Stage 3: `prd-for-gas` for web-app-gas; `bmad-method:bmad-prd` for every other type. Any project with screens (web-app-gas, an extension popup, a page people use) also gets `bmad-method:bmad-ux`, which writes `DESIGN.md` and `EXPERIENCE.md`; stage 4 builds and reviews the screens against them.
+- If the brief needs any internal tool marked "perlu izin" or not yet proven (types chrome-extension and smart-agent-tool always do), the next step is `tool-access` (stage 2). Types without an internal tool (smart-agent-chat, pipeline-python on own data) skip stage 2; write `tidak perlu` with the reason on lines **Akses tool** and **Izin**.
+- Stage 3: `prd-for-gas` for web-app-gas; `bmad-method:bmad-prd` for every other type. Any project with screens (web-app-gas, an extension popup, a page people use) also gets `bmad-method:bmad-ux`, which writes `DESIGN.md` and `EXPERIENCE.md`; stage 4 builds and reviews the screens against them. When handing to `bmad-method:bmad-prd`, tell it to read `docs/brief.md` and the spike files (`spikes/00-findings.md`, `spikes/NN-<tool>.md`, if present), to save the PRD as `docs/prd.md` (on a later change, add a dated section "Perubahan YYYY-MM-DD" instead of rewriting the approved PRD), and to include: the success measures; robot steps with the route from stage 2, retries and the `Needs attention`, `NEED_HUMAN` and `UI_CHANGED` outcomes; the forbidden actions; the alert recipients (agreed in writing by the Ops owner); the channel users reach it through (for example a SeaTalk bot); and E2E acceptance scenarios on the dummy entity (defining the dummy when stage 2 was skipped). After the user approves the PRD in writing, record lines **PRD** and **Desain** (plus **Dummy**, **Aksi terlarang** and **Penerima alert** when stage 2 was skipped) in `## Catatan proyek`, then go to stage 4. `prd-for-gas` records these itself.
 - Stage 4: `ship-internal` for all types; it adds `smart-autonomous-agent` for the two SMART types and `web-automation-builder` for chrome-extension.

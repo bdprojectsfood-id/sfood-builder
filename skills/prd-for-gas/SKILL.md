@@ -17,10 +17,12 @@ A friendly, patient app consultant who knows Apps Script. Guide the user through
 
 Before asking anything, read whatever the project has:
 - `docs/brief.md` (stage 1): problem, users, success measures, project type, risks.
-- `spikes/00-findings.md` and `spikes/approval-request.md` (stage 2): internal tools, route (API or browser), dummy entity, forbidden actions, approval status.
+- `spikes/00-findings.md` (and `spikes/NN-<tool>.md` for each further tool) and `spikes/approval-request.md` (stage 2): internal tools, route (API or browser), dummy entity, forbidden actions, approval status.
 - The project's CLAUDE.md and memory.
 
 Treat every question these files already answer as answered. Summarize what you found in 3 to 5 lines, and only ask about the gaps. If stage 2 was needed (the app touches an internal tool) but its gate has not passed, say so and suggest `tool-access` first.
+
+**A live app with a new feature.** If the app was built before this flow and has no PRD, do not interview for the whole app. Read the code and CLAUDE.md, write a short "Sistem yang ada" section, then the PRD for the new feature only. If `docs/prd.md` exists, add the feature as a dated section ("Perubahan YYYY-MM-DD") instead of a new file. With no brief, ask for one or two success measures.
 
 ## Step 1: pick a mode
 
@@ -113,9 +115,9 @@ Write it in Markdown. Save it as `docs/prd.md` (or a Word document if the user a
 6. **Business rules:** each rule as one testable sentence with the exact message the user sees when it fails (for example "Harga After tidak boleh lebih tinggi dari harga Grab" -> "Baris 3 ditolak: harga lebih tinggi dari Grab").
 7. **Robot and internal-tool steps** (if any): each step, which account does it, the route from stage 2 (API or browser), retries, what happens on failure (`Needs attention`, `NEED_HUMAN`), and the forbidden actions.
 8. Non-functional requirements and Apps Script limits: 6-minute limit, quotas, cache, number of users, `LockService`.
-9. **Security and privacy:** what is secret (by key name only, for example `FONNTE_TOKEN`), where it is stored, who can open the app, which personal data is kept, for how long, and who sees it; the audit log (who changed what, when).
+9. **Security and privacy:** what is secret (by key name only, for example `FONNTE_TOKEN`), where it is stored, who can open the app, which personal data is kept, for how long, and who sees it; the audit log (who changed what, when); external business recipients by design (for example invoices to merchants): who, which data, and who approved it. The security review in `ship-internal` checks the code against this list.
 10. Interface: pages, navigation, mobile-first, reports.
-11. **Acceptance test (E2E):** scenarios on the dummy entity from stage 2, each with input and expected result (happy path, partial reject, file reject, time cases, restart). `test-and-demo` runs these.
+11. **Acceptance test (E2E):** scenarios on the dummy entity from stage 2, each with input and expected result (happy path, partial reject, file reject, time cases, restart). `test-and-demo` runs these. If stage 2 was skipped, define the dummy entity here (for example a test sheet copy, a test member, a test outlet row): what it is, who creates it, and how to recreate it. Also list the forbidden actions and who receives alerts (agreed in writing by the Ops owner).
 12. Deploy and rollback: one Apps Script deployment updated with "New version", never a new deployment; how to go back.
 13. Out of scope and open questions.
 
@@ -147,7 +149,7 @@ Every path ends with a `DESIGN.md`: `ship-internal` builds and reviews screens a
 
 ## Gate and hand off
 
-Stage 3 passes when the user approves the PRD in writing (not a bare "ok"). Record the approval date in CLAUDE.md. For a large app, optionally run `bmad-method:bmad-architecture` and `bmad-method:bmad-create-epics-and-stories`. Next stage: `ship-internal` (stage 4), which uses the builder skills from the architecture table.
+Stage 3 passes when the user approves the PRD in writing (not a bare "ok"). Record it in the `## Catatan proyek` section of CLAUDE.md: line **PRD** (`docs/prd.md`, approval date, approver), line **Desain** (`DESIGN.md` and `EXPERIENCE.md`, or "tidak ada layar"), and, when stage 2 was skipped, lines **Dummy**, **Aksi terlarang** and **Penerima alert** from PRD section 11. If the section is missing, create it with these lines: Jenis proyek, Sistem lama, Brief, Akses tool, Izin, Dummy, Aksi terlarang, Penerima alert, PRD, Desain, Security review, Deploy, Tes, E2E, Go-live, Hal terbuka (unknown values as `[BELUM]`; lines for a stage that does not apply as `tidak perlu` with the reason, for example "Akses tool: tidak perlu, tidak ada tool internal"). For a large app, optionally run `bmad-method:bmad-architecture` and `bmad-method:bmad-create-epics-and-stories`. Next stage: `ship-internal` (stage 4), which uses the builder skills from the architecture table.
 
 ## Never
 

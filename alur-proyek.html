@@ -217,10 +217,41 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
       <thead><tr><th>Jenis proyek</th><th>Tahap 2: Akses tool</th><th>Tahap 3: Rancang</th><th>Tahap 4: Bangun</th></tr></thead>
       <tbody>
         <tr><td><code>web-app-gas</code></td><td>Jika memakai tool internal</td><td><code>prd-for-gas</code></td><td><code>ship-internal</code> + skill <code>gas-*</code></td></tr>
-        <tr><td><code>chrome-extension</code></td><td>Wajib</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>web-automation-builder</code></td></tr>
+        <tr><td><code>chrome-extension</code></td><td>Wajib</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>web-automation-builder</code> (mode helper atau unattended; <code>check</code>, <code>keepalive</code>, <code>probe</code>)</td></tr>
         <tr><td><code>smart-agent-tool</code></td><td>Wajib</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>smart-autonomous-agent</code> (semua bagian)</td></tr>
         <tr><td><code>smart-agent-chat</code></td><td>Lewati</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>smart-autonomous-agent</code> (bagian A, 4, 7)</td></tr>
         <tr><td><code>pipeline-python</code></td><td>Jika memakai tool internal</td><td><code>bmad-prd</code></td><td><code>ship-internal</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 class="sec">Catatan proyek: satu tempat untuk hasil semua tahap</h2>
+  <p class="foot">Setiap proyek punya bagian <code>## Catatan proyek</code> di <code>CLAUDE.md</code>. Tahap 1 membuatnya. Kalau proyek mulai dari tahap lain, skill pertama yang jalan yang membuatnya. Setiap tahap hanya mengisi barisnya sendiri. Baris yang tidak berlaku diisi <code>tidak perlu</code> dengan alasannya.</p>
+  <div class="tw-wrap">
+    <table>
+      <thead><tr><th>Baris</th><th>File</th><th>Diisi di tahap</th></tr></thead>
+      <tbody>
+        <tr><td>Jenis proyek, Sistem lama, Brief</td><td><code>docs/brief.md</code></td><td>1 (tahap 2 menambah jenis kalau ada tool baru)</td></tr>
+        <tr><td>Akses tool, Izin</td><td><code>spikes/00-findings.md</code>, <code>spikes/NN-&lt;tool&gt;.md</code>, <code>spikes/approval-request.md</code></td><td>2</td></tr>
+        <tr><td>Dummy, Aksi terlarang, Penerima alert</td><td>(di catatan)</td><td>2, atau 3 kalau tahap 2 dilewati</td></tr>
+        <tr><td>PRD, Desain</td><td><code>docs/prd.md</code>, <code>DESIGN.md</code>, <code>EXPERIENCE.md</code></td><td>3</td></tr>
+        <tr><td>Security review, Deploy</td><td>(di catatan, dengan versi dan sha256)</td><td>4</td></tr>
+        <tr><td>Tes</td><td><code>tests/smoke/</code>, <code>tests/agent-eval/</code></td><td>4 dan 5</td></tr>
+        <tr><td>E2E</td><td><code>docs/e2e-report.md</code></td><td>5</td></tr>
+        <tr><td>Go-live</td><td><code>docs/cutover.md</code>, <code>docs/runbook-ops.md</code></td><td>6</td></tr>
+        <tr><td>Hal terbuka</td><td>(di catatan)</td><td>semua</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 class="sec">Setelah go-live: perubahan masuk lewat mana</h2>
+  <div class="tw-wrap">
+    <table>
+      <thead><tr><th>Permintaan</th><th>Masuk ke</th><th>Lalu</th></tr></thead>
+      <tbody>
+        <tr><td>Bug atau hasil salah</td><td>Tahap 4 <code>ship-internal</code>. Ulangi dulu bug-nya di entitas dummy.</td><td>Smoke test. Tambahkan kasusnya ke smoke test atau eval set.</td></tr>
+        <tr><td>Perubahan kecil (label, penerima, jadwal)</td><td>Tahap 4 <code>ship-internal</code></td><td>Smoke test</td></tr>
+        <tr><td>Fitur baru atau aturan bisnis berubah</td><td>Tahap 3: tambah bagian bertanggal di PRD, setujui tertulis</td><td>Tahap 4, 5, lalu cutover singkat di tahap 6</td></tr>
+        <tr><td>Tool baru, rute baru, atau aksi robot baru</td><td>Tahap 2 <code>tool-access</code>. Baris Jenis proyek ikut diperbarui.</td><td>Tahap 3 sampai 6</td></tr>
+        <tr><td>Tampilan tool berubah (<code>UI_CHANGED</code>)</td><td>Tahap 4: perbaiki selector atau panggilan API</td><td>Smoke test di entitas dummy, lalu deploy ulang. Antrean menunggu.</td></tr>
       </tbody>
     </table>
   </div>
@@ -244,7 +275,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
     { n:'1. Ide', skill:'usecase-brainstorm', goal:'Cari use case yang bisa dibuat minggu depan dengan akses yang sudah ada.',
       steps:['Data akses yang sudah ada: siap, perlu izin, atau belum ada.','Tanya paling banyak 4 hal yang belum diketahui.','Susun 5 sampai 10 use case. Beri skor dampak, kemudahan, dan risiko.','Pilih satu. Tulis brief satu halaman dan pilih jenis proyek.'],
       calls:['product-management:brainstorm','bmad-method:bmad-product-brief'],
-      gate:'Brief selesai dan jenis proyek dipilih.', out:'docs/brief.md dan satu halaman yang bisa dibagikan.' },
+      gate:'Brief selesai dan jenis proyek dipilih.', out:'docs/brief.md, bagian Catatan proyek di CLAUDE.md, dan satu halaman yang bisa dibagikan.' },
     { n:'2. Akses tool', skill:'tool-access', goal:'Buktikan robot bisa masuk ke tool sebelum PRD ditulis.',
       steps:['Tentukan satu tool dan satu tugas pertama.','Spike: jenis login, umur sesi, API di balik halaman, aksi yang tidak bisa dibatalkan, entitas dummy.','Buktikan login dan satu aksi di entitas dummy.','Tulis surat izin untuk security dan pemilik tool.','Setelah izin turun: siapkan akun robot dan tempat simpan rahasia.'],
       calls:['browser-use atau claude-in-chrome','gas-rahasia-script-properties'],
@@ -253,21 +284,23 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
     { n:'3. Rancang', skill:'prd-for-gas (Apps Script) atau bmad-prd (jenis lain)', goal:'Tulis apa yang akan dibuat sampai bisa dibangun tanpa tebak-tebakan.',
       steps:['Tulis PRD dari brief dan temuan tahap 2.','Kalau ada layar: tulis DESIGN.md dan EXPERIENCE.md lewat bmad-ux, lalu wireframe.','Tulis keputusan arsitektur.','Pecah menjadi epic dan story.'],
       calls:['bmad-method:bmad-ux','prd-to-wireframe','wireframe-to-uiux','bmad-method:bmad-architecture','bmad-method:bmad-create-epics-and-stories'],
-      gate:'PRD disetujui user.', out:'PRD, DESIGN.md (kalau ada layar), wireframe, arsitektur, daftar story.' },
+      gate:'PRD disetujui user secara tertulis dan dicatat di baris PRD.', out:'docs/prd.md, DESIGN.md (kalau ada layar), wireframe, arsitektur, daftar story.',
+      note:'Tahap 2 dilewati? PRD menentukan entitas dummy, aksi terlarang, dan penerima alert.' },
     { n:'4. Bangun', skill:'ship-internal + smart-autonomous-agent', goal:'Buat, tes, deploy, dan lihat sendiri hasilnya jalan.',
       steps:['Baca CLAUDE.md dan aturan proyek. Jalankan tes sekali untuk tahu kondisi awal.','Bangun per slice lewat bmad-build. Aturan bisnis: tes dulu.','Kalau satu aturan ada di dua kode: tes paritas.','Review kode dengan bmad-code-review. Review layar terhadap DESIGN.md dan aksesibilitas.','Review keamanan (security-review) kalau menyentuh login, rahasia, data pribadi, hak akses, atau HTML.','Deploy: Apps Script "New version", sha256 file di agent SMART, atau zip ekstensi.','Cek nyata setelah deploy, lalu smoke test atau eval set. Perbarui CLAUDE.md. Commit hanya kalau disetujui.'],
       calls:['bmad-method:bmad-build','bmad-method:bmad-code-review','security-review','design:accessibility-review','design:design-critique','smart-platform:smart-agentv2-*','web-automation-builder (ekstensi)','gas-* (Apps Script)','antislop-* (opsional, review akhir layar)'],
       gate:'Tes lulus, review keamanan tanpa temuan berat, sudah ter-deploy, dan smoke test lulus.', out:'Versi yang jalan di tempatnya, CLAUDE.md terbaru.',
       note:'smart-autonomous-agent punya dua jenis: agent yang login ke tool (semua bagian) dan agent chat (bagian A, 4, 7).' },
     { n:'5. Uji dan demo', skill:'test-and-demo', goal:'Bukti yang bisa dipercaya non-engineer, lalu demo tanpa kejutan.',
-      steps:['Tes E2E: tentukan batas aman dan entitas dummy.','Rancang skenario: jalur normal, sebagian ditolak, file ditolak, waktu, restart.','Buat data berlabel. Dry run, lalu kirim lewat pintu masuk asli.','Pantau tiap tahap. Cek hasil akhir di sistem tujuan.','Laporan tabel PASS atau FAIL dengan bukti.','Simpan skenario yang lulus sebagai smoke test (tests/smoke) atau eval set agent chat (tests/agent-eval), untuk dijalankan ulang setiap deploy.','Demo: health check, file demo dan latihan, panduan layout C (langkah + panel samping tetap).'],
+      steps:['Tes E2E: tentukan batas aman dan entitas dummy.','Rancang skenario: jalur normal, sebagian ditolak, file ditolak, waktu, restart. Untuk robot: login hilang (NEED_HUMAN) dan tampilan berubah (UI_CHANGED).','Buat data berlabel. Dry run, lalu kirim lewat pintu masuk asli.','Pantau tiap tahap. Cek hasil akhir di sistem tujuan.','Laporan tabel PASS atau FAIL dengan bukti.','Simpan skenario yang lulus sebagai smoke test (tests/smoke) atau eval set agent chat (tests/agent-eval), untuk dijalankan ulang setiap deploy.','Demo: health check, file demo dan latihan, panduan layout C (langkah + panel samping tetap).'],
       calls:['bmad-method:bmad-qa-generate-e2e-tests','product-management:stakeholder-update'],
-      gate:'Semua skenario PASS (atau FAIL yang diterima tertulis).', out:'Laporan E2E dan panduan demo.',
+      gate:'Semua skenario PASS (atau FAIL yang diterima tertulis).', out:'docs/e2e-report.md dan panduan demo. Demo untuk perubahan pada sistem yang sudah live hanya kalau diminta.',
       note:'Kalau ada yang gagal: laporkan dulu, lalu perbaiki di tahap 4.' },
     { n:'6. Go-live dan operasi', skill:'golive-ops', goal:'Sistem jalan tanpa pembuatnya.',
-      steps:['Cek gate masuk: laporan E2E, izin tahap 2, review keamanan, smoke test, versi yang dites sama dengan yang di-deploy.','Rencana cutover dengan tanggal, freeze, rollback, dan migrasi data. Uji rollback.','Cutover bertahap. Pantau item asli pertama.','Matikan sistem lama dan trigger-nya, satu per satu, setelah konfirmasi.','Tulis runbook Ops: alert, laporan pengguna, tool berubah tampilan (UI_CHANGED). Ops membaca dan bilang siap.','Pasang ringkasan harian, alert, dan cek harian (probe) di entitas dummy. Kembalikan akses sementara.','Retro setelah masa pantau.'],
+      steps:['Cek gate masuk: laporan E2E, izin tahap 2, review keamanan, smoke test, versi yang dites sama dengan yang di-deploy.','Rencana cutover dengan tanggal, freeze, rollback, dan migrasi data. Uji rollback.','Cutover bertahap. Rilis konfigurasi produksi, jalankan smoke test atau eval set, baru sambungkan channel pengguna. Pantau item asli pertama.','Matikan sistem lama dan trigger-nya, satu per satu, setelah konfirmasi.','Tulis runbook Ops: alert, laporan pengguna, tool berubah tampilan (UI_CHANGED). Ops membaca dan bilang siap.','Pasang ringkasan harian, alert, dan cek harian (probe) di entitas dummy. Kembalikan akses sementara.','Retro setelah masa pantau.'],
       calls:['engineering:deploy-checklist','gas-migrasi-database','engineering:debug','smart-platform:smart-agentv2-session-debugging','bmad-method:bmad-retrospective'],
-      gate:'Ops bilang siap dan rollback sudah teruji.', out:'docs/cutover.md, docs/runbook-ops.md, retro.' }
+      gate:'Ops bilang siap dan rollback sudah teruji.', out:'docs/cutover.md, docs/runbook-ops.md, retro.',
+      note:'Setelah go-live: bug ke tahap 4, fitur baru ke tahap 3, tool baru ke tahap 2. Lihat tabel di bawah.' }
   ];
   var panel = document.getElementById('panel');
   var stages = document.querySelectorAll('.stage');
