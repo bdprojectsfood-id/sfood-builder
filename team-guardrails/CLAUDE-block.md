@@ -27,6 +27,12 @@ These rules apply to every task. They are short on purpose: this block is read o
 - Long session, or a new task: write a handoff (`handoff` skill) and start a fresh session.
 - If installed, `caveman` keeps replies short. It never drops a fact, a warning or a confirmation.
 
+## Steps a person must do
+
+- When a step needs a human (first login, MFA, Apps Script "New version" deploy, an approval, an upload, a push) and it takes more than two actions, write a step-by-step guide in Bahasa Indonesia. Publish it as a page (artifact) when the session can publish; otherwise save it as a markdown file. One or two clicks: write them in chat.
+- Use the team guide layout (layout C). Left, scrolling: header with "x dari N langkah selesai", then numbered step cards; each card has one action, a box with **Tempat** (which app, menu or button), **Akun** (whose account) and **Perlu tahu** (what can go wrong), a green "Hasil yang benar", and a tick box (44 px target). The first unticked step is outlined and labelled "Sekarang". Right, fixed panel: values to copy (links, paths, commands) with one Salin button each, then an "Ada masalah?" list (what you see, what to do). Narrow screen: the panel moves above the steps.
+- Never put passwords, tokens or other secrets in a guide. Use a placeholder such as `[URL repo]` for anything you do not know.
+
 ## Language
 
 - Instructions, code and code comments: English, unless the project's CLAUDE.md says otherwise.

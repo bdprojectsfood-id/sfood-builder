@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan: pasang plugin sfood-automation untuk tim</title>
+<meta name="claude:search" content="Panduan langkah demi langkah untuk membagikan plugin skill tim: push repo git ke server tim, lalu upload skill ke claude.ai. Kiri berisi kartu langkah dengan tempat, akun, hal yang perlu diketahui, hasil yang benar, dan centang. Kanan berisi panel tetap dengan tombol salin perintah dan daftar masalah.">
+<style>
+:root{--bg:#F6F6F4;--fg:#1A1A1A;--muted:#5C5C58;--card:#FFFFFF;--line:#E4E4E0;--accent:#1D4ED8;--tint:#EEF2FF;--info:#F3F4F8;--ok:#E9F6EE;--okfg:#14532D;--warn:#FFF8EE;--warnfg:#8A4B00;--done:#14532D}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#EDEDE8;--muted:#A8A8A2;--card:#1E1E1C;--line:#3A3A37;--accent:#8DB0FF;--tint:#1D2A4A;--info:#242422;--ok:#163325;--okfg:#9BE0B3;--warn:#2E2416;--warnfg:#F2C98B;--done:#3E8E5E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+button,input{font-family:inherit;font-size:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:0;align-items:flex-start}
+.main{flex:999 1 560px;min-width:0;padding:28px 28px 48px;display:flex;flex-direction:column;gap:14px}
+.side{flex:1 1 340px;max-width:100%;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow-y:auto;background:var(--card);border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:20px}
+@media (max-width:900px){.wrap{flex-direction:column}.side{position:static;max-height:none;border-left:0;border-bottom:1px solid var(--line);order:-1;width:100%}}
+h1{margin:0;font-size:24px}
+.meta{color:var(--muted);font-size:14px}
+h2.part{margin:12px 0 0;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;gap:14px}
+.step.now{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.step.done{opacity:.7}
+.num{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.step.done .num{background:var(--done)}
+.body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.badge{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;display:none}
+.step.now .badge{display:block}
+.title{font-size:17px;font-weight:600}
+.step.done .title{text-decoration:line-through;color:var(--muted)}
+.info{background:var(--info);border-radius:8px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.ok{background:var(--ok);color:var(--okfg);border-radius:8px;padding:8px 12px;font-size:14px}
+.tick{min-width:44px;min-height:44px;margin:-8px -8px 0 0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tick input{width:24px;height:24px;cursor:pointer}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:var(--tint);padding:1px 6px;border-radius:4px;word-break:break-all}
+.lbl{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.copy{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.copy .row{display:flex;gap:8px;align-items:center}
+.copy .name{flex:1;font-size:14px;font-weight:600}
+.copy button{min-height:44px;padding:0 12px;font-weight:600;font-size:14px;background:var(--tint);color:var(--accent);border:1px solid var(--accent);border-radius:8px;cursor:pointer}
+.prob{background:var(--warn);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.prob .see{font-size:13px;color:var(--muted)}
+.prob .do{font-size:14px;font-weight:600}
+.problbl{color:var(--warnfg)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="main">
+    <h1>Pasang plugin sfood-automation untuk tim</h1>
+    <div class="meta">Sekitar 15 menit · <span id="count">0 dari 8 langkah selesai</span></div>
+    <div id="steps"></div>
+  </main>
+  <aside class="side" aria-label="Nilai untuk disalin dan bantuan">
+    <div class="field">
+      <label class="lbl" for="url">URL repo tim (isi setelah langkah 1)</label>
+      <input id="url" type="url" placeholder="https://git.server-tim/.../sfood-automation.git" autocomplete="off">
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span class="lbl">Salin</span>
+      <div id="copies" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span class="lbl problbl">Ada masalah?</span>
+      <div id="probs" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </aside>
+</div>
+<script>
+(function(){
+  var DIR = 'C:\\Users\\farras.alyafi\\Documents\\claude-skills-draft\\sfood-automation';
+  var STEPS = [
+    {part:'A. Bagikan ke tim lewat Git', t:'Buat repo kosong bernama sfood-automation di Git server tim.', w:'Git server tim (misalnya GitHub atau GitLab perusahaan), tombol New repository.', a:'Akun kerja Anda.', k:'Pilih Private. Jangan centang "Add README" atau ".gitignore": repo harus kosong.', ok:'Halaman repo kosong terbuka. Salin URL-nya ke kolom di kanan.'},
+    {t:'Buka terminal di folder plugin.', w:'PowerShell atau Terminal di VS Code. Tempel perintah "Masuk ke folder".', a:'Akun Windows Anda.', k:'Folder ini sudah berisi commit pertama. Jangan hapus folder .git.', ok:'Baris prompt berakhir dengan sfood-automation.'},
+    {t:'Sambungkan folder ke repo tim.', w:'Terminal yang sama. Tempel perintah "Sambungkan ke repo".', a:'Akun Windows Anda.', k:'Isi dulu URL repo di kanan, supaya perintahnya lengkap.', ok:'Tidak ada pesan. Itu artinya berhasil.'},
+    {t:'Kirim file ke repo tim.', w:'Terminal yang sama. Tempel perintah "Kirim (push)".', a:'Akun kerja Anda di Git server. Kalau diminta login, login lewat browser yang terbuka.', k:'Kalau diminta password di terminal, pakai token akses, bukan password akun.', ok:'Muncul "main -> main". Halaman repo menampilkan folder skills, team-guardrails dan README.'},
+    {t:'Kirim cara pasang ke tim.', w:'Chat tim. Tempel "Cara pasang di Claude Code".', a:'Akun chat Anda.', k:'Anggota tim perlu akses baca ke repo. Tambahkan mereka di Settings repo kalau Private.', ok:'Anggota tim melihat 7 skill sfood-automation di daftar skill Claude Code.'},
+    {part:'B. Pasang di claude.ai', t:'Buka halaman Skills di claude.ai.', w:'claude.ai, Settings, Capabilities, Skills. Kalau menunya beda, cari "Skills" di Settings.', a:'Akun claude.ai Anda.', k:'Kalau Skills tidak ada, minta admin organisasi menyalakannya.', ok:'Daftar skill terbuka. Lihat apakah prd-for-gas sudah ada.'},
+    {t:'Upload zip satu per satu.', w:'Tombol Upload skill. File ada di folder "Folder zip" di kanan (7 zip).', a:'Akun claude.ai Anda.', k:'Skill yang sudah ada di daftar (misalnya prd-for-gas) jangan di-upload lagi. Upload file .zip apa adanya, jangan diekstrak.', ok:'Skill baru muncul dan aktif: usecase-brainstorm, tool-access, ship-internal, smart-autonomous-agent, test-and-demo, golive-ops (dan prd-for-gas kalau tadi belum ada).'},
+    {t:'Tes satu skill.', w:'claude.ai, chat baru. Tempel "Kalimat tes".', a:'Akun claude.ai Anda.', k:'Kalau Claude tidak memakai skill, cek skill-nya aktif di daftar Skills.', ok:'Claude mulai dengan tabel akses (siap, perlu izin, belum ada). Itu tanda usecase-brainstorm jalan.'}
+  ];
+  var PROBS = [
+    {see:'Push ditolak: "rejected" atau "non-fast-forward".', do:'Repo tim tidak kosong. Buat repo baru tanpa README, lalu ulangi langkah 3 dan 4.'},
+    {see:'"remote origin already exists".', do:'Salin "Ganti URL repo", tempel, lalu ulangi langkah 4.'},
+    {see:'"Authentication failed".', do:'Login ulang ke Git server. Untuk GitHub, pakai Personal Access Token, bukan password.'},
+    {see:'Upload zip ditolak di claude.ai.', do:'Pakai file .zip dari folder dist\\claude-ai apa adanya. Jangan diekstrak atau dibuat ulang.'},
+    {see:'Masalah lain.', do:'Kirim screenshot ke Claude di Claude Code. Jangan kirim token atau password.'}
+  ];
+  var KEY = 'sfood-guide-pasang-v1';
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { done = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e) {} }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  var urlInput = document.getElementById('url');
+  try { urlInput.value = localStorage.getItem(KEY + '-url') || ''; } catch(e) {}
+  function url(){ return urlInput.value.trim() || '[URL repo]'; }
+  function copies(){
+    return [
+      {n:'Masuk ke folder', v:'cd "' + DIR + '"'},
+      {n:'Sambungkan ke repo', v:'git remote add origin ' + url()},
+      {n:'Kirim (push)', v:'git push -u origin main'},
+      {n:'Ganti URL repo', v:'git remote set-url origin ' + url()},
+      {n:'Cara pasang di Claude Code', v:'/plugin marketplace add ' + url() + '\n/plugin install sfood-automation@sfood-automation'},
+      {n:'Folder zip', v:DIR + '\\dist\\claude-ai'},
+      {n:'Kalimat tes', v:'Ide otomasi apa yang bisa saya buat dengan akses yang saya punya sekarang?'}
+    ];
+  }
+  function copyText(text, btn){
+    function ok(){ var old = btn.textContent; btn.textContent = 'Tersalin'; setTimeout(function(){ btn.textContent = old; }, 1500); }
+    function fallback(){ var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch(e) {} document.body.removeChild(ta); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); } } catch(e) { fallback(); }
+  }
+  function renderCopies(){
+    var box = document.getElementById('copies'); box.textContent = '';
+    copies().forEach(function(c){
+      var d = el('div', 'copy'); var row = el('div', 'row');
+      row.appendChild(el('span', 'name', c.n));
+      var b = el('button', '', 'Salin'); b.type = 'button'; b.setAttribute('aria-label', 'Salin ' + c.n);
+      b.addEventListener('click', function(){ copyText(c.v, b); });
+      row.appendChild(b); d.appendChild(row); d.appendChild(el('code', '', c.v)); box.appendChild(d);
+    });
+  }
+  function renderSteps(){
+    var box = document.getElementById('steps'); box.textContent = '';
+    var nowIdx = -1, n = 0;
+    STEPS.forEach(function(s, i){ if (done[i]) n++; else if (nowIdx < 0) nowIdx = i; });
+    document.getElementById('count').textContent = n + ' dari ' + STEPS.length + ' langkah selesai';
+    STEPS.forEach(function(s, i){
+      if (s.part) box.appendChild(el('h2', 'part', s.part));
+      var card = el('div', 'step' + (done[i] ? ' done' : '') + (i === nowIdx ? ' now' : ''));
+      card.appendChild(el('span', 'num', done[i] ? '✓' : String(i + 1)));
+      var b = el('div', 'body');
+      b.appendChild(el('span', 'badge', 'Sekarang'));
+      b.appendChild(el('span', 'title', s.t));
+      var info = el('div', 'info');
+      [['Tempat', s.w], ['Akun', s.a], ['Perlu tahu', s.k]].forEach(function(p){ var line = el('span'); line.appendChild(el('b', '', p[0] + ': ')); line.appendChild(document.createTextNode(p[1])); info.appendChild(line); });
+      b.appendChild(info);
+      var ok = el('div', 'ok'); ok.appendChild(el('b', '', 'Hasil yang benar: ')); ok.appendChild(document.createTextNode(s.ok)); b.appendChild(ok);
+      card.appendChild(b);
+      var lab = el('label', 'tick'); var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!done[i]; cb.setAttribute('aria-label', 'Langkah ' + (i + 1) + ' selesai');
+      cb.addEventListener('change', function(){ done[i] = cb.checked; save(); renderSteps(); });
+      lab.appendChild(cb); card.appendChild(lab); box.appendChild(card);
+    });
+  }
+  function renderProbs(){
+    var box = document.getElementById('probs');
+    PROBS.forEach(function(p){ var d = el('div', 'prob'); d.appendChild(el('span', 'see', p.see)); d.appendChild(el('span', 'do', p.do)); box.appendChild(d); });
+  }
+  urlInput.addEventListener('input', function(){ try { localStorage.setItem(KEY + '-url', urlInput.value); } catch(e) {} renderCopies(); });
+  renderSteps(); renderCopies(); renderProbs();
+})();
+</script>
+</body>
+</html>
