@@ -98,6 +98,7 @@ When the change comes from a real project gap, or adds a project type or a skill
 2. Rebuild the zips and update local copies: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Sync`. It builds one zip per skill in `dist/claude-ai/` (entries `name/SKILL.md` with forward slashes; never use `Compress-Archive`), removes zips with no skill folder, copies to the skills already installed in `~/.claude/skills/`, and compares hashes. Check that it ends with `OK`, then run `node scripts/validate.js --dist`.
 3. When the diagram changed, open `alur-proyek.html` and check it. If the user keeps it or a guide as a published page, republish it.
 4. Show `git status --short` and the commit message, and ask for a yes. Then commit, and tag `v<version>`. End the commit message with the attribution line your environment asks for, if any.
+5. When the plugin is installed from the repo (not as copies in `~/.claude/skills/`), the new version reaches this machine only after a push: with the user's yes to push, run `git push origin main --tags`, then `claude plugin marketplace update sfood-builder` and `claude plugin update sfood-builder@sfood-builder`, and check the version folder under `~/.claude/plugins/cache/sfood-builder/`. The change takes effect in a new session.
 
 ## 8. Tell the team
 
