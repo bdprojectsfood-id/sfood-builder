@@ -1,11 +1,11 @@
 ---
-name: prd-for-gas
-description: Write the PRD for a Google Apps Script web app (REST API backend plus a separate frontend, or an internal portal on Sheets) through plain-language questions in Bahasa Indonesia. Two modes - Lengkap (5 gated sessions) or Ringkas (3 steps, Claude proposes the architecture). Reads the stage 1 brief and stage 2 access findings first, so it never asks twice, and adds what internal automation needs - testable business rules, robot and internal-tool steps, forbidden actions, dummy entity, E2E acceptance scenarios, access limited to company accounts. Stage 3 (Rancang) of the team flow. Use it when the user asks for a PRD, wants to design an Apps Script app (form, Sheets, admin dashboard, portal), or mentions GEMS PRD, before any coding.
+name: prd-gas-internal
+description: Write the PRD for an internal office Google Apps Script web app (portal, form, Sheets, admin dashboard, REST API plus frontend) through plain-language questions in Bahasa Indonesia. Stage 3 (Rancang) of the team flow for internal automation. Two modes - Lengkap (5 gated sessions) or Ringkas (3 steps, Claude proposes the architecture). Reads the stage 1 brief and stage 2 access findings first, so it never asks twice, and adds what office automation needs - company-account access, testable business rules, robot and internal-tool steps, forbidden actions, dummy entity, E2E acceptance scenarios - then records the approval in the project record. Use it when the user asks for a PRD or wants to design an Apps Script app for the office, the team or an internal tool, or mentions GEMS PRD for an office or team app, before any coding. For any app not for the office (public, community, personal or own business), use prd-for-gas.
 ---
 
-# PRD for GAS (stage 3: Rancang)
+# PRD for internal GAS apps (stage 3: Rancang)
 
-This skill turns what a non-technical person says into a clean PRD. The PRD is the base for building with `gas-pro-api` (public, no login) or `gas-pro-api-2` (login and roles), through `ship-internal`.
+This skill turns what a non-technical person says into a clean PRD for an app used inside the office. For a public or community app outside the office, use `prd-for-gas` instead; this skill's defaults (company accounts only, allowed hosting only, project record) do not fit there. The PRD is the base for building with `gas-pro-api` (public, no login) or `gas-pro-api-2` (login and roles), through `ship-internal`.
 
 Write this skill's instructions to yourself in English; everything the user reads is Bahasa Indonesia: plain words, short sentences.
 

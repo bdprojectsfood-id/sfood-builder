@@ -132,7 +132,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
         <text class="th" x="454" y="102">3  RANCANG</text>
         <line class="divider" x1="454" y1="112" x2="618" y2="112"/>
         <rect class="chip" x="452" y="122" width="168" height="26" rx="6"/>
-        <text class="tb" x="460" y="139">prd-for-gas / bmad-prd</text>
+        <text class="tb" x="460" y="139">prd-gas-internal / bmad-prd</text>
         <text class="tm" x="454" y="172">memanggil</text>
         <text class="t" x="454" y="190">› prd-to-wireframe</text>
         <text class="t" x="454" y="207">› wireframe-to-uiux</text>
@@ -216,7 +216,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
     <table>
       <thead><tr><th>Jenis proyek</th><th>Tahap 2: Akses tool</th><th>Tahap 3: Rancang</th><th>Tahap 4: Bangun</th></tr></thead>
       <tbody>
-        <tr><td><code>web-app-gas</code></td><td>Jika memakai tool internal</td><td><code>prd-for-gas</code></td><td><code>ship-internal</code> + skill <code>gas-*</code></td></tr>
+        <tr><td><code>web-app-gas</code></td><td>Jika memakai tool internal</td><td><code>prd-gas-internal</code></td><td><code>ship-internal</code> + skill <code>gas-*</code></td></tr>
         <tr><td><code>chrome-extension</code></td><td>Wajib</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>web-automation-builder</code> (mode helper atau unattended; <code>check</code>, <code>keepalive</code>, <code>probe</code>)</td></tr>
         <tr><td><code>smart-agent-tool</code></td><td>Wajib</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>smart-autonomous-agent</code> (semua bagian)</td></tr>
         <tr><td><code>smart-agent-chat</code></td><td>Lewati</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>smart-autonomous-agent</code> (bagian A, 4, 7)</td></tr>
@@ -281,7 +281,7 @@ th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute
       calls:['browser-use atau claude-in-chrome','gas-rahasia-script-properties'],
       gate:'Login terbukti dan izin tertulis ada.', out:'spikes/00-findings.md dan spikes/approval-request.md.',
       note:'Dilewati kalau proyek tidak menyentuh tool internal, misalnya agent chat. Password dan kode MFA tidak pernah disimpan.' },
-    { n:'3. Rancang', skill:'prd-for-gas (Apps Script) atau bmad-prd (jenis lain)', goal:'Tulis apa yang akan dibuat sampai bisa dibangun tanpa tebak-tebakan.',
+    { n:'3. Rancang', skill:'prd-gas-internal (Apps Script) atau bmad-prd (jenis lain)', goal:'Tulis apa yang akan dibuat sampai bisa dibangun tanpa tebak-tebakan.',
       steps:['Tulis PRD dari brief dan temuan tahap 2.','Kalau ada layar: tulis DESIGN.md dan EXPERIENCE.md lewat bmad-ux, lalu wireframe.','Tulis keputusan arsitektur.','Pecah menjadi epic dan story.'],
       calls:['bmad-method:bmad-ux','prd-to-wireframe','wireframe-to-uiux','bmad-method:bmad-architecture','bmad-method:bmad-create-epics-and-stories'],
       gate:'PRD disetujui user secara tertulis dan dicatat di baris PRD.', out:'docs/prd.md, DESIGN.md (kalau ada layar), wireframe, arsitektur, daftar story.',

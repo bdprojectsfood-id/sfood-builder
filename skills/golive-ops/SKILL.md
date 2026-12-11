@@ -99,5 +99,5 @@ Record on line **Go-live** of the `## Catatan proyek` section: go-live date, ver
 Write this in the runbook too, so Ops and the builder route requests the same way:
 - **Bug or wrong result:** reproduce on the dummy entity, then `ship-internal` (stage 4), then the smoke test; add the case to the smoke test or eval set.
 - **Small change** (a label, a recipient, a schedule): `ship-internal` (stage 4), smoke test.
-- **New feature or changed business rule:** update the PRD first (`prd-for-gas`, or `bmad-method:bmad-prd` with the same instruction `usecase-brainstorm` gives it; stage 3, written approval, line **PRD**), then stages 4 and 5 for the changed flow, then a short cutover with rollback here.
+- **New feature or changed business rule:** update the PRD first (`prd-gas-internal`, or `bmad-method:bmad-prd` with the same instruction `usecase-brainstorm` gives it; stage 3, written approval, line **PRD**), then stages 4 and 5 for the changed flow, then a short cutover with rollback here.
 - **New internal tool, new route, or new robot action:** `tool-access` (stage 2) first, because the old approval does not cover it; it also updates line **Jenis proyek**. Then the PRD update as above, then stages 4 to 6.
