@@ -64,6 +64,7 @@ Produce a filled request in Bahasa Indonesia that the user can send to security 
 7. **Aksi yang dilarang:** the irreversible actions from the spike.
 8. **Uji coba:** the dummy entity and the proof from step 3.
 9. **Rollback:** how to switch the robot off and revoke its session in minutes.
+10. **Izin ekstensi** (chrome-extension only): every entry of `permissions` and `host_permissions`, each with one line on why it is needed.
 
 Save it as `spikes/approval-request.md` and publish it as a page the user can share if the session can publish.
 

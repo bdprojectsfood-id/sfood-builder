@@ -102,6 +102,8 @@ Make, on dummy data only, with the same script as A2:
 
 Verify each file by reading it back, then dry-run each one through the entry point's check without sending, and note the exact text the presenter will see.
 
+No files in this project type? Prepare the inputs instead: for a chat agent, 3 to 5 prepared questions from the eval set (one normal, one out of scope, one that shows "tidak tahu"), each with the answer to expect; for a pipeline, a dummy input and the output to show. The guide's Salin buttons then copy these inputs.
+
 ### B3. Write the guide
 
 Audience: a presenter who has never seen the project. Language: Bahasa Indonesia in simplified-technical style (ASD-STE100 spirit): one action per sentence, mostly under 20 words, active voice, imperative, no project jargon. Keep UI labels exactly as the app shows them and put them in a label chip.
@@ -109,16 +111,16 @@ Audience: a presenter who has never seen the project. Language: Bahasa Indonesia
 Content:
 - Header: what the system does in 2-3 sentences; four facts (valid date, start-before time, duration, last check time).
 - **Sebelum** (about 30 minutes before): open the app and confirm the right view; open the tabs to show; the files with Salin link and Lihat buttons; an optional rehearsal with the rehearsal files; time check; things not to touch (robot windows).
-- **Saat demo**: numbered steps. Each step has one action, a grey info box with **Tempat** (which tab, menu or button), **Akun** (whose account; the robot has its own and its window stays untouched) and **Perlu tahu** (what can go wrong), the buttons it needs (copy buttons repeated inside the step so the presenter never scrolls), a green "Hasil yang benar" box with the exact expected text, and a violet (not red: red means danger) "Ucapkan" line with one or two sentences to say. Tick boxes work and show "x dari 6 selesai"; the current step is marked "Sekarang". The send step starts a timer; the wait step shows the timer with the clock time for each milestone and a message that changes as time passes, turning red at the point where the backup should be used.
+- **Saat demo**: numbered steps. Each step has one action, a grey info box with **Tempat** (which tab, menu or button), **Akun** (whose account; the robot has its own and its window stays untouched) and **Perlu tahu** (what can go wrong), the buttons it needs (copy buttons repeated inside the step so the presenter never scrolls), a green "Hasil yang benar" box with the exact expected text, and a violet (not red: red means danger) "Ucapkan" line with one or two sentences to say. Tick boxes work and show "x dari N langkah selesai"; the current step is marked "Sekarang". The send step starts a timer; the wait step shows the timer with the clock time for each milestone and a message that changes as time passes, turning red at the point where the backup should be used.
 - **Ada masalah?**: a two-column table with headers "Yang Anda lihat" and "Yang Anda lakukan". The timer stays visible (header chip or sticky bar) on every step once started. Include the forbidden actions (never Confirm, never delete), the backup path, and who to call.
 - **Sesudah**: check the final result, restore any temporary access change (button to open the sheet, copy button for the value), report the result (copy button with a report template), and "jangan kirim ulang file demo".
 - **Istilah**: 6-8 plain definitions.
 
 Layout (chosen by the user, option C): two columns on a wide screen.
-- **Left, scrolls:** header (title, date, start-before time, duration, "x dari 6 langkah selesai"), three tabs (Sebelum, Saat demo, Sesudah), then the step cards. Each card shows number, title, the Tempat/Akun/Perlu tahu box, "Hasil yang benar", "Ucapkan", and a tick box (44 px target). The first unticked step gets a blue outline and the label "Sekarang"; done steps fade and show a check mark.
+- **Left, scrolls:** header (title, date, start-before time, duration, "x dari N langkah selesai"), three tabs (Sebelum, Saat demo, Sesudah), then the step cards. Each card shows number, title, the Tempat/Akun/Perlu tahu box, "Hasil yang benar", "Ucapkan", and a tick box (44 px target). The first unticked step gets a blue outline and the label "Sekarang"; done steps fade and show a check mark.
 - **Right, fixed panel (about 360 px), never scrolls away:** the timer (large clock, message that changes with time, clock times for each milestone, Mulai timer button, turns red at the backup point); the demo files with one Salin link button each (DITOLAK, UTAMA, CADANGAN); the "Ada masalah?" list.
 - Narrow screen (under about 900 px): the panel moves above the steps.
-- Reference mockup: `_mockups/demo-layout/project/OpsiC.dc.html`. Leave out its "+5 menit (mockup)" button in the real guide.
+- Reference: `guides/panduan-pasang-plugin.html` in the sfood-automation plugin is a working page in this layout (step cards, fixed panel with Salin buttons, "Ada masalah?", localStorage ticks). Add the timer and the three tabs for a demo.
 
 Interaction details: copy buttons use the Clipboard API inside the click handler with a textarea fallback and a short "Tersalin" confirmation; links open in a new tab; tick boxes and the timer start time are kept in localStorage with try/catch; every value inserted into HTML is escaped.
 

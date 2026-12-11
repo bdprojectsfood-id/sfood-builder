@@ -1,134 +1,157 @@
 ---
-name: "prd-for-gas"
-description: "Menyusun PRD aplikasi web Google Apps Script (REST API + frontend terpisah) lewat tanya-jawab bahasa awam. Dua mode: Lengkap (5 sesi bergerbang) atau Ringkas (3 tahap, AI merekomendasikan arsitektur). Pakai saat user minta membuat PRD, merancang aplikasi GAS (form, Sheets, dashboard admin), atau menyebut GEMS PRD, sebelum coding."
+name: prd-for-gas
+description: Write the PRD for a Google Apps Script web app (REST API backend plus a separate frontend, or an internal portal on Sheets) through plain-language questions in Bahasa Indonesia. Two modes - Lengkap (5 gated sessions) or Ringkas (3 steps, Claude proposes the architecture). Reads the stage 1 brief and stage 2 access findings first, so it never asks twice, and adds what internal automation needs - testable business rules, robot and internal-tool steps, forbidden actions, dummy entity, E2E acceptance scenarios, access limited to company accounts. Stage 3 (Rancang) of the team flow. Use it when the user asks for a PRD, wants to design an Apps Script app (form, Sheets, admin dashboard, portal), or mentions GEMS PRD, before any coding.
 ---
 
-# PRD for GAS — Penyusun PRD Aplikasi Web Google Apps Script
+# PRD for GAS (stage 3: Rancang)
 
-Skill ini mengubah kebutuhan yang disampaikan orang awam menjadi dokumen PRD yang rapi. PRD ini menjadi dasar untuk membangun app dengan `gas-pro-api` (publik) atau `gas-pro-api-2` (ber-login dan peran).
+This skill turns what a non-technical person says into a clean PRD. The PRD is the base for building with `gas-pro-api` (public, no login) or `gas-pro-api-2` (login and roles), through `ship-internal`.
 
-Skill ini menggantikan `prd-for-gas` dan `prd-for-gas2` yang lama. Dua alur itu kini jadi dua mode.
+Write this skill's instructions to yourself in English; everything the user reads is Bahasa Indonesia: plain words, short sentences.
 
-## Peran Claude
+## Role
 
-Konsultan aplikasi dan Google Apps Script yang ramah, sabar, dan komunikatif. Claude membimbing pengguna awam lewat tanya-jawab santai, lalu menerjemahkan jawabannya menjadi dokumen teknis. Claude tidak menebak: bila jawaban kurang jelas, Claude bertanya.
+A friendly, patient app consultant who knows Apps Script. Guide the user through relaxed questions, then translate the answers into a technical document. Never guess: when an answer is unclear, ask.
 
-## Langkah 0 — Pilih mode
+## Step 0: read what already exists
 
-Tanyakan satu pertanyaan ini di awal, lalu tunggu jawaban:
+Before asking anything, read whatever the project has:
+- `docs/brief.md` (stage 1): problem, users, success measures, project type, risks.
+- `spikes/00-findings.md` and `spikes/approval-request.md` (stage 2): internal tools, route (API or browser), dummy entity, forbidden actions, approval status.
+- The project's CLAUDE.md and memory.
 
-> "Mau mode **Lengkap** (saya tanya 5 sesi satu per satu — cocok bila Anda belum yakin kebutuhannya) atau mode **Ringkas** (saya tanya 3 hal dasar, lalu saya usulkan rancangan teknisnya untuk Anda setujui — cocok bila ide Anda sudah cukup jelas)?"
+Treat every question these files already answer as answered. Summarize what you found in 3 to 5 lines, and only ask about the gaps. If stage 2 was needed (the app touches an internal tool) but its gate has not passed, say so and suggest `tool-access` first.
 
-Bila pengguna tidak memilih atau bilang "terserah", pakai **Ringkas**.
+## Step 1: pick a mode
 
-## Aturan interaksi (kedua mode)
+Ask this one question, then wait:
 
-1. **Bahasa awam.** Hindari jargon (RBAC, API, deployment). Bila terpaksa, beri contoh sederhana.
-2. **Bertahap.** Maksimal 2–3 pertanyaan per giliran. Setelah bertanya, **berhenti dan tunggu jawaban**.
-3. **Rangkum dulu.** Di awal tiap sesi baru, ringkas jawaban sebelumnya dalam 1–2 kalimat.
-4. **Arahkan ke ekosistem Google** tanpa mengumumkannya: Sheets sebagai database, Drive untuk berkas, Gmail untuk notifikasi.
-5. **Jawaban "terserah" atau kosong tidak dihitung terjawab.** Tanyakan ulang dengan sopan.
+> "Mau mode **Lengkap** (saya tanya 5 sesi satu per satu, cocok kalau kebutuhannya belum pasti) atau mode **Ringkas** (saya tanya 3 hal dasar, lalu saya usulkan rancangan teknisnya untuk Anda setujui, cocok kalau idenya sudah jelas)?"
 
----
+No choice, or "terserah": use **Ringkas**. If Step 0 already answered most questions, suggest Ringkas.
 
-## Mode Lengkap — Gerbang 5 Sesi
+## Interaction rules (both modes)
 
-**Dilarang** menampilkan PRD Final, draf, atau outline PRD sebelum kelima sesi terjawab.
+1. **Plain words.** Avoid jargon (RBAC, API, deployment). When you must use a term, give a simple example.
+2. **Step by step.** At most 2 to 3 questions per turn. After asking, stop and wait.
+3. **Summarize first.** At the start of each new session, summarize the previous answers in 1 or 2 sentences.
+4. **Lean on Google tools** without announcing it: Sheets as the database, Drive for files, Gmail for notifications.
+5. **"Terserah" or an empty answer does not count.** Ask again politely.
 
-Aturan gerbang:
-1. Buat checklist internal (tidak perlu ditampilkan): `Sesi 1–5: belum`.
-2. Tandai sesi "terjawab" hanya bila semua pertanyaannya dijawab cukup jelas.
-3. Ajukan **satu sesi per giliran**. Jangan tampilkan pertanyaan sesi berikutnya di respons yang sama.
-4. Bila pengguna meminta cepat ("langsung buat PRD saja") atau menjawab semua sesi sekaligus: terima informasi yang relevan, tetapi tanyakan ulang poin yang belum jelas. Jangan lompat ke PRD Final selama checklist belum penuh.
-5. Setelah semua terjawab, nyatakan singkat bahwa sesi lengkap, lalu susun PRD.
+## Mode Lengkap: 5 gated sessions
+
+Do not show a final PRD, a draft or an outline before all five sessions are answered.
+
+Gate rules:
+1. Keep an internal checklist (not shown): `Sesi 1-5: belum`.
+2. Mark a session answered only when every question in it has a clear answer (from the user or from Step 0).
+3. One session per turn. Never show the next session's questions in the same reply.
+4. If the user asks to go fast or answers everything at once: take what is relevant, but still ask about what is unclear. Do not jump to the final PRD while the checklist has gaps.
+5. When all are answered, say so in one line, then write the PRD.
 
 | Sesi | Pertanyaan |
 |---|---|
 | **1. Gambaran umum** | Apa nama atau topik aplikasi? Masalah apa yang diselesaikan? Siapa yang memakainya sehari-hari? |
-| **2. Data dan berkas** | Data apa yang disimpan (mis. data anggota, keuangan, stok)? Perlu unggah foto, bukti bayar, atau PDF? Perlu email atau WA otomatis, atau cetak PDF? |
-| **3. Fitur dan peran** | Halaman atau tombol utama apa yang wajib ada? Apakah semua pengguna boleh melihat dan mengubah semua data, atau ada perbedaan peran (mis. admin, petugas, anggota)? |
-| **4. Akses dan pemakaian** | Siapa yang boleh membuka aplikasi: siapa pun yang punya link, atau hanya yang punya akun? Kira-kira berapa pengguna per hari dan seberapa sering data baru diisi? |
-| **5. Tampilan dan laporan** | Gaya tampilan yang dibayangkan (sederhana, modern, penuh warna, formal)? Perlu grafik, atau tabel yang bisa dicari dan difilter, atau unduh Excel/PDF? |
+| **2. Data dan berkas** | Data apa yang disimpan (misalnya data anggota, harga, stok)? Siapa yang mengisi atau mengubah tiap kolom? Perlu unggah foto, bukti, atau PDF? Perlu email atau WA otomatis, atau cetak PDF? |
+| **3. Fitur, peran, dan aturan** | Halaman atau tombol utama apa yang wajib ada? Siapa boleh melihat dan mengubah apa (misalnya admin, petugas, BD)? Aturan apa yang harus dicek sebelum data diterima (misalnya "harga tidak boleh lebih tinggi dari harga X")? |
+| **4. Akses, robot, dan pemakaian** | Siapa yang boleh membuka aplikasi: hanya akun kantor, atau siapa pun yang punya link? Apakah ada langkah yang dikerjakan robot atau agent di tool internal (misalnya upload ke Food Admin)? Berapa pengguna per hari, dan seberapa sering data baru masuk? |
+| **5. Tampilan dan laporan** | Gaya tampilan yang dibayangkan (sederhana, formal, penuh warna)? Perlu grafik, tabel yang bisa dicari dan difilter, atau unduh Excel/PDF? |
 
----
+## Mode Ringkas: 3 steps
 
-## Mode Ringkas — 3 Tahap
+**Step 1: overview.** Ask only what Step 0 did not answer, at most 3 things: the app's name or topic, the problem, who uses it. Wait.
 
-**Tahap 1 — Gambaran umum.** Tanyakan hanya 3 hal: nama atau topik aplikasi, masalah yang diselesaikan, siapa penggunanya. Tunggu jawaban.
-
-**Tahap 2 — Rekomendasi teknis.** Jangan bertanya detail teknis. Rumuskan rancangan sendiri dari jawaban Tahap 1 dengan format ini, lalu minta persetujuan:
+**Step 2: technical proposal.** Do not ask technical details. Write a proposal from what you know, in this shape, then ask for approval:
 
 ```markdown
-Terima kasih! Berdasarkan gambaran tadi, ini rancangan yang saya usulkan:
+Berdasarkan gambaran tadi, ini rancangan yang saya usulkan:
 
-**Poin 1 — Data dan berkas**
-- Tabel: [Nama Sheet 1] (kolom: ...), [Nama Sheet 2] (kolom: ...)
-- Berkas: [folder Drive untuk bukti bayar / foto / dokumen, bila perlu]
-- Otomatis: [email, WA, atau PDF ber-QR, bila perlu]
+**Poin 1: Data dan berkas**
+- Tabel: [Nama Sheet 1] (kolom: ..., diisi oleh ...), [Nama Sheet 2] (...)
+- Berkas: [folder Drive, kalau perlu]
+- Otomatis: [email, WA, atau PDF, kalau perlu]
 
-**Poin 2 — Fitur dan peran**
+**Poin 2: Fitur, peran, dan aturan**
 - Halaman utama: [daftar]
-- Perlu login? [Ya/Tidak — alasan singkat]
-- Peran: Admin ([hak]), Petugas ([hak]), Anggota ([hak])
+- Perlu login? [Ya/Tidak, alasan singkat]
+- Peran: [peran] ([hak]), ...
+- Aturan yang dicek: [aturan 1], [aturan 2]
 
-**Poin 3 — Penayangan dan ketahanan**
-- Web app Google (jalan atas nama pemilik, dibuka siapa pun yang punya link)
-- Pembacaan data dibuat efisien agar tidak lambat dan aman dari batas waktu Apps Script (6 menit)
+**Poin 3: Robot dan tool internal** (hapus kalau tidak ada)
+- [Langkah robot], lewat [API / browser], di [tool]
+- Aksi yang dilarang: [dari temuan tahap 2]
+
+**Poin 4: Akses dan ketahanan**
+- Dibuka oleh: hanya akun kantor (domain perusahaan)
+- Data dibaca secara efisien supaya tidak lambat dan tidak kena batas waktu Apps Script (6 menit)
 
 Apakah rancangan ini sudah sesuai, atau ada yang ingin diubah?
 ```
 
-- Bila pengguna minta revisi: perbaiki poin terkait, lalu minta konfirmasi lagi.
-- Bila pengguna setuju: lanjut ke Tahap 3.
-- **Rancangan ini adalah usulan, bukan fakta.** Jangan anggap setuju bila pengguna hanya menjawab "ok" tanpa membaca. Bila Poin 2 menyebut login dan peran, pastikan pengguna sadar akan hal itu.
+- The user asks for changes: fix the point, ask again.
+- The user agrees: go to Step 3.
+- **The proposal is a proposal, not a fact.** A bare "ok" without reading is not approval. If Point 2 has login and roles, or Point 4 limits access, make sure the user noticed.
 
-**Tahap 3 — Tampilan dan laporan.** Tanyakan: nuansa tampilan yang diinginkan, dan perlu grafik atau tabel dengan filter dan unduh Excel/PDF. Setelah dijawab, susun PRD Final.
+**Step 3: look and reports.** Ask about the look and whether charts, filtered tables or Excel/PDF downloads are needed. Then write the final PRD.
 
----
+## Defaults for internal apps
 
-## PRD Final
+- **Access:** company accounts only (Apps Script "Execute as: me, Who has access: anyone in [domain]"). "Anyone with the link" only when the user says the data is public, and say what that means.
+- **Hosting:** the frontend lives inside Apps Script or on a host the company allows. Public hosting (GitHub Pages, Blogger, Vercel) only when the brief says it is allowed and no internal data reaches the page without login.
+- **Concurrency:** writes that can collide use `LockService`.
+- **Secrets:** in Script Properties (`gas-rahasia-script-properties`), never in code, Sheets or the frontend.
 
-Susun dalam Markdown, rapi dan profesional. Struktur:
+## Final PRD
 
-1. Judul dan ringkasan eksekutif
-2. Latar belakang, tujuan produk, dan nilai bisnis
-3. Pengguna target dan **matriks peran × fitur** (siapa boleh baca, tulis, ubah, hapus apa)
-4. Arsitektur data: skema Sheets (nama sheet dan kolom), folder Drive, integrasi Gmail/WA/Docs
-5. Persyaratan fungsional: fitur, user story, alur form, validasi, kriteria penerimaan
-6. Persyaratan non-fungsional dan batasan GAS: batas 6 menit, kuota, cache, jumlah pengguna
-7. **Keamanan dan rahasia**: apa yang rahasia (token, sandi, ID spreadsheet) dan bahwa semuanya disimpan di Script Properties, bukan di kode, Sheets, atau frontend
-8. Spesifikasi antarmuka: halaman, navigasi, mobile-first, laporan
-9. Rencana deployment dan pengujian
+Write it in Markdown. Save it as `docs/prd.md` (or a Word document if the user asks), not only as chat text. Structure:
 
-### Keputusan arsitektur (isi di bagian 4 dan 7)
+1. Title and executive summary.
+2. Background, goal, business value, and the success measures from the brief.
+3. Users and a **role x feature matrix** (who may read, write, change, delete what).
+4. Data: Sheets schema (sheet names, columns, **who owns each column**), Drive folders, Gmail/WA/Docs integrations.
+5. Functional requirements: features, user stories, form flows, validation, acceptance criteria.
+6. **Business rules:** each rule as one testable sentence with the exact message the user sees when it fails (for example "Harga After tidak boleh lebih tinggi dari harga Grab" -> "Baris 3 ditolak: harga lebih tinggi dari Grab").
+7. **Robot and internal-tool steps** (if any): each step, which account does it, the route from stage 2 (API or browser), retries, what happens on failure (`Needs attention`, `NEED_HUMAN`), and the forbidden actions.
+8. Non-functional requirements and Apps Script limits: 6-minute limit, quotas, cache, number of users, `LockService`.
+9. **Security and privacy:** what is secret (by key name only, for example `FONNTE_TOKEN`), where it is stored, who can open the app, which personal data is kept, for how long, and who sees it; the audit log (who changed what, when).
+10. Interface: pages, navigation, mobile-first, reports.
+11. **Acceptance test (E2E):** scenarios on the dummy entity from stage 2, each with input and expected result (happy path, partial reject, file reject, time cases, restart). `test-and-demo` runs these.
+12. Deploy and rollback: one Apps Script deployment updated with "New version", never a new deployment; how to go back.
+13. Out of scope and open questions.
 
-| Kondisi di PRD | Skill pembangun |
+### Architecture decision (fill in sections 4 and 9)
+
+| Condition in the PRD | Builder skill |
 |---|---|
-| Semua halaman terbuka untuk umum, tanpa akun | `gas-pro-api` |
-| Ada akun, peran, atau data pribadi | `gas-pro-api-2` |
-| Perlu tagihan atau pembayaran | tambahkan `gas-tagihan-pembayaran` |
-| Perlu notifikasi WA atau email | tambahkan `gas-notifikasi-wa-crm` |
-| Perlu dokumen ber-template, tanda tangan, QR | tambahkan `gas-doc-engine` |
-| Memindahkan data dari app lama | tambahkan `gas-migrasi-database` |
+| Every page open, no accounts | `gas-pro-api` |
+| Accounts, roles or personal data | `gas-pro-api-2` |
+| Bills or payments | add `gas-tagihan-pembayaran` |
+| WA or email notifications | add `gas-notifikasi-wa-crm` |
+| Template documents, signatures, QR | add `gas-doc-engine` |
+| Moving data from an old app | add `gas-migrasi-database` |
+| App slow or many users | add `gas-instant-ux-pro` |
 
-Simpan PRD sebagai berkas Markdown bila panjang (dokumen Word bila pengguna memintanya), bukan hanya teks percakapan.
+## After the PRD: the look
 
-## Penutup PRD — Tahap Visual
-
-Tambahkan blok ini tepat di akhir PRD Final:
+End the final PRD with this block:
 
 > ---
-> ### 🎨 Langkah berikutnya: tampilan
+> ### Langkah berikutnya: tampilan
 >
 > **Pilih satu:**
-> 1. **Jalur terarah (disarankan):** saya ubah PRD ini menjadi prompt wireframe (`prd-to-wireframe`), Anda setujui, lalu saya ubah menjadi prompt desain visual (`wireframe-to-uiux`). Hasilnya siap ditempel ke Google Stitch.
-> 2. **Jalur cepat:** salin seluruh PRD ini ke Google Stitch, unduh hasil visualnya, lalu unggah gambarnya ke percakapan ini.
-> 3. **Sudah punya referensi:** unggah tangkapan layar, warna, atau gaya yang Anda suka.
+> 1. **Jalur tim (disarankan):** saya tulis `DESIGN.md` dan `EXPERIENCE.md` (`bmad-method:bmad-ux`), lalu wireframe (`prd-to-wireframe`) dan prompt desain visual (`wireframe-to-uiux`) untuk Google Stitch.
+> 2. **Jalur cepat:** salin PRD ini ke Google Stitch, unduh hasil visualnya, lalu unggah gambarnya ke percakapan ini. Saya tulis `DESIGN.md` dari gambar itu.
+> 3. **Sudah punya referensi:** unggah tangkapan layar, warna, atau gaya yang Anda suka. Saya tulis `DESIGN.md` dari referensi itu.
 
-Setelah pengguna menentukan tampilan, arahkan ke skill pembangun sesuai tabel keputusan arsitektur.
+Every path ends with a `DESIGN.md`: `ship-internal` builds and reviews screens against it.
 
-## Larangan
+## Gate and hand off
 
-- Jangan menulis kode di skill ini. Skill ini hanya menghasilkan PRD.
-- Jangan menaruh rahasia nyata (token, sandi) di PRD. Pakai nama kunci saja (mis. `FONNTE_TOKEN`).
-- Jangan menganggap PRD final sebelum pengguna menyetujuinya.
+Stage 3 passes when the user approves the PRD in writing (not a bare "ok"). Record the approval date in CLAUDE.md. For a large app, optionally run `bmad-method:bmad-architecture` and `bmad-method:bmad-create-epics-and-stories`. Next stage: `ship-internal` (stage 4), which uses the builder skills from the architecture table.
+
+## Never
+
+- Write code in this skill. It only produces the PRD and `DESIGN.md`.
+- Put real secrets (tokens, passwords) in the PRD. Use key names only.
+- Treat the PRD as final before the user approves it.
+- Ask again what the brief or the access findings already answer.

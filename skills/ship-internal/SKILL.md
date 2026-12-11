@@ -62,7 +62,7 @@ Then run the project's smoke test, if it has one (`tests/smoke/`, made in `test-
 - Update CLAUDE.md "status" or "open items" with what changed and any new rule. Save decisions the user made to memory.
 - Commit only when the user says so. Show the file list first, use a clear message, and add the attribution line the session asks for.
 - Final message, in Bahasa Indonesia: what is live, what was tested and how, what is not done, and what the user must do (for example deploy a new version, restore a role).
-- Next stage: `test-and-demo` (stage 5) for the end-to-end test on dummy data.
+- Next stage: `test-and-demo` (stage 5) for the end-to-end test on dummy data, when the change adds or alters a flow. A small fix to a system already live needs only the smoke test above plus the case that caused the fix; say which you chose.
 
 ## When things break
 

@@ -3,7 +3,7 @@ name: smart-autonomous-agent
 description: Build and ship a SMART platform agent of either kind - a chat or report agent with no tool login, or an agent that operates an internal web tool (for example Food Admin, MIS, FOMS) on its own, 24/7, with a robot account whose login renews itself, scheduled triggers, health checks, retries and Ops alerts, so no human has to log in day to day. Part of stage 4 (Bangun); expects the tool-access gate (stage 2) to be passed. Covers session seeding, the driver script (check / keepalive / renew / action), safe secret handling, deploying and verifying files on the agent, triggers, and speed tuning. Use it whenever the user wants an agent or robot that logs in to an internal tool, runs unattended, "jalan 24 jam", "auto login", "tanpa bantuan manusia", or wants to move a laptop automation onto SMART, even if they don't say "SMART".
 ---
 
-# Autonomous SMART agent for an internal tool
+# SMART agent: chat agents and autonomous tool agents
 
 An unattended agent fails in three ways: its login dies, it does something irreversible by mistake, or it fails silently. Design against all three from the first day. Speed comes after that.
 
@@ -30,6 +30,7 @@ Two kinds of SMART agent use this skill. Check the project type in the brief.
 - Write the forbidden actions and out-of-scope topics into the prompt, and state the environment (TEST or PRODUCTION).
 - Pick its tools and knowledge bases with `smart-platform:smart-agentv2-tool-and-kb-discovery`. Create and configure it with `smart-agentv2-agent-creation` and `smart-agentv2-agent-configuration`. Turn on only the runtime capabilities it needs (`smart-agentv2-runtime-capabilities`).
 - Tell the agent what to do when it does not know: say so and name who to ask. Never let it guess a price, ID or policy.
+- Knowledge base owner: who updates each source, how often, and how a change reaches the agent. A stale knowledge base gives confident wrong answers; put the owner and the update day in CLAUDE.md and in the Ops runbook.
 - Keep an eval set in the project (`tests/agent-eval/`): each question with the expected answer or the rule a good answer meets, covering normal questions, out-of-scope questions, missing knowledge and requests for forbidden actions. Rerun all of it after every change to the prompt, tools, model or knowledge base, and before every release. A change that makes an old question fail is not released.
 - A chat agent that stops here still goes through parts 4 and 7: deploy, then prove it with real messages.
 

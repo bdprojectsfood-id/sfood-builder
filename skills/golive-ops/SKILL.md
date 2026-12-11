@@ -1,6 +1,6 @@
 ---
 name: golive-ops
-description: Take a tested internal automation (Apps Script web app, pipeline, SMART agent) live and hand it to Ops - cutover plan with date, freeze and rollback steps, a tested rollback, switching off the legacy system and its triggers, an Ops runbook in Bahasa Indonesia (Needs attention, NEED_HUMAN, alerts, who owns what, how to resolve), daily summary and monitoring, restoring temporary access changes, and a retrospective. Stage 6 (Go-live dan operasi) of the team flow; its gate is "Ops ready, rollback tested". Use it whenever the user says "go-live", "go live", "cutover", "rilis ke prod", "serah terima ke Ops", "matikan sistem lama", "runbook", "monitoring", "retro", or asks what is left before a system runs on its own, even if they don't say "go-live".
+description: Take a tested internal automation (Apps Script web app, Chrome extension, SMART agent, pipeline) live and hand it to Ops - cutover plan with date, freeze and rollback steps, a tested rollback, switching off the legacy system and its triggers, an Ops runbook in Bahasa Indonesia (Needs attention, NEED_HUMAN, alerts, who owns what, how to resolve), daily summary and monitoring, restoring temporary access changes, and a retrospective. Stage 6 (Go-live dan operasi) of the team flow; its gate is "Ops ready, rollback tested". Use it whenever the user says "go-live", "go live", "cutover", "rilis ke prod", "serah terima ke Ops", "matikan sistem lama", "runbook", "monitoring", "retro", or asks what is left before a system runs on its own, even if they don't say "go-live".
 ---
 
 # Go-live and operation (stage 6: Go-live dan operasi)
@@ -40,7 +40,7 @@ Save the plan as `docs/cutover.md` and publish it as a page the user can share.
 ## 3. Cut over
 
 On the date, go step by step and report each step's check:
-- Release the production configuration (Apps Script "New version" on the existing deployment; SMART agent release with the PRODUCTION prompt; see `ship-internal`).
+- Release the production configuration (Apps Script "New version" on the existing deployment; SMART agent release with the PRODUCTION prompt; extension version shared with users; see `ship-internal`). Steps a person must do (clicks in a console, user installs) get a guide page in the team layout.
 - Turn on the production triggers (robot account, user's time zone, no expiry).
 - Watch the first real items end to end, as in `test-and-demo` A4-A5, and report them.
 
@@ -62,6 +62,7 @@ Write `docs/runbook-ops.md` in Bahasa Indonesia for Ops, who did not build the s
 - **Laporan dari pengguna:** where users report a problem (one channel or form), what Ops asks for (what they did, when, the label or ID, a screenshot), and how Ops checks the Jobs and Events tabs first. A real bug goes to the builder, who reproduces it on the dummy entity, finds the cause with `engineering:debug`, fixes it through `ship-internal`, and adds the case to the smoke test or eval set so it cannot come back.
 - **Kalau tool berubah tampilan** (robot types only: chrome-extension, smart-agent-tool): the robot stops with `UI_CHANGED` and alerts Ops. Ops does not retry by hand. The builder compares the new page with the old one, fixes the selector or API call, runs the smoke test on the dummy entity, then redeploys. Items in the queue wait; nothing is lost.
 - **Aksi yang dilarang:** the forbidden actions from stage 2.
+- **Knowledge base** (chat agents): who updates which source, on which day, and how to check the agent picked it up (run the eval set).
 - **Cek kesehatan:** how to ask for a health check (the agent's `check`, last tick results, newest state files) and what a healthy result looks like.
 - **Rollback:** a pointer to `docs/cutover.md` and who may decide it.
 
@@ -70,7 +71,7 @@ Walk the Ops owner through it once (or get them to read it and confirm). The gat
 ## 6. Monitoring
 
 - A daily summary email to Ops: items processed, items in `Needs attention`, login state and session expiry, last successful run.
-- An alert for every `Needs attention` and every `NEED_HUMAN`, to the recipients approved in stage 2 only.
+- An alert for every `Needs attention`, `NEED_HUMAN` and `UI_CHANGED`, to the recipients approved in stage 2 only (if stage 2 was skipped, the recipients the Ops owner agreed to in writing).
 - For a SMART agent, use `smart-platform:smart-agentv2-session-debugging` when a run fails and the cause is unclear.
 - **Daily probe** (robot types): once a day, before working hours, the robot does one harmless action on the dummy entity (for example read its price, or upload its current price) and checks the result. A failure (`NEED_HUMAN`, `UI_CHANGED`, wrong value) alerts Ops before real work fails. For a chat agent, the probe is three eval questions with known answers.
 - Agree how long the builder watches the summaries before handing over fully (for example one week).
