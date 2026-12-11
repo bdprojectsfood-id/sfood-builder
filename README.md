@@ -12,6 +12,7 @@ Skill tim untuk proyek otomasi internal, dari ide sampai jalan 24 jam. Buka `alu
 | 4. Bangun | `ship-internal`, `smart-autonomous-agent` | Koding, review, review keamanan, deploy, smoke test. |
 | 5. Uji dan demo | `test-and-demo` | Tes end to end dengan data dummy, panduan demo. |
 | 6. Go-live | `golive-ops` | Cutover, rollback, runbook Ops, monitoring, retro. |
+| Perawatan | `skill-maintenance` | Ubah, cek, dan rilis skill di plugin ini. Di luar 6 tahap. |
 
 Aturan yang selalu aktif ada di `team-guardrails/`. Itu bukan skill: tempel isinya ke `CLAUDE.md` atau ke Project instructions di claude.ai. Lihat `team-guardrails/README.md`.
 
@@ -71,17 +72,23 @@ Langkah yang harus dikerjakan orang ditulis sebagai panduan di folder `guides/`,
 
 ## Mengubah skill
 
-Ubah `skills/<nama>/SKILL.md`, naikkan `version` di `.claude-plugin/plugin.json`, buat ulang zip, lalu commit. Instruksi skill ditulis dalam bahasa Inggris; semua yang dibaca orang dalam bahasa Indonesia.
+Pakai skill `skill-maintenance` (di Claude Code, di dalam repo ini). Contoh: "test-and-demo kurang cek data dummy sudah dihapus, tambahin" atau "cek skill tim masih rapi ga". Skill ini mencari bagian yang terdampak, minta persetujuan, mengedit, lalu menjalankan:
+
+- `node scripts/validate.js`: cek struktur semua skill.
+- Tes regresi dengan subagent (`skills/skill-maintenance/references/regression.md`).
+- `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Sync`: buat ulang zip dan perbarui skill yang sudah terpasang di `~/.claude/skills/`.
+
+Commit dan tag hanya setelah Anda setuju. Skill dari plugin lain tidak diubah. Untuk skill di luar plugin ini, pakai `skill-creator`. Instruksi skill ditulis dalam bahasa Inggris; semua yang dibaca orang dalam bahasa Indonesia.
 
 ## Struktur standar SKILL.md
 
 Semua skill di plugin ini memakai urutan yang sama. Skill baru juga mengikuti urutan ini.
 
 1. Frontmatter: `name` (sama dengan nama folder) dan `description` (apa yang dikerjakan, tahap berapa, lalu "Use it whenever ..." dengan kata pemicu).
-2. Judul: `# <Nama> (stage N: <Tahap>)`.
+2. Judul: `# <Nama> (stage N: <Tahap>)`. Skill di luar tahap (`skill-maintenance`) memakai `(outside the 6 stages)`.
 3. Satu atau dua kalimat tujuan.
 4. Baris bahasa yang sama di semua skill: `Language: talk to the user in Bahasa Indonesia, ...`.
-5. `## Inputs`: baris Catatan proyek dan file yang dibaca.
+5. `## Inputs`: baris Catatan proyek dan file yang dibaca. Skill tahap memuat paragraf **No project folder** yang sama persis.
 6. `## Ground rules`: opsional, hanya untuk larangan keras.
 7. Langkah bernomor `## 1.` dan seterusnya. Bagian (Part A/B) atau mode boleh, kalau isinya memang begitu.
 8. `## Gate and hand off`: syarat lulus, baris Catatan proyek yang diisi, tahap berikutnya.
