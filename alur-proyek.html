@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alur proyek otomasi: 6 tahap dan skill-nya</title>
+<meta name="claude:search" content="Diagram alur kerja tim untuk proyek otomasi internal, dari ide sampai operasi 24 jam. Enam tahap berurutan, tiap tahap menampilkan skill utama, skill yang dipanggil, dan gate sebelum lanjut. Klik satu tahap untuk melihat langkah, gate, dan hasilnya. Ada tabel jenis proyek yang menentukan skill tahap 2 sampai 4.">
+<style>
+:root{
+  --bg:#FAFAF8;--fg:#1A1A1A;--muted:#5C5C58;--card:#FFFFFF;--line:#C9C9C3;
+  --accent:#1D4ED8;--tint:#E6EDFE;--gate:#E4F3EA;--gatefg:#14532D;--warn:#8A4B00;--warnline:#C77A1A;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141413;--fg:#EDEDE8;--muted:#A8A8A2;--card:#1E1E1C;--line:#3F3F3B;
+    --accent:#8DB0FF;--tint:#1D2A4A;--gate:#163325;--gatefg:#9BE0B3;--warn:#F2C98B;--warnline:#C99A4A}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:1280px;margin:0 auto;padding:32px 20px 64px}
+h1{margin:0 0 6px;font-size:28px;line-height:1.2}
+.sub{margin:0 0 24px;color:var(--muted);font-size:16px;max-width:760px}
+.scroll{overflow-x:auto;padding-bottom:4px}
+svg{display:block;min-width:960px;width:100%;height:auto}
+figure{margin:0}
+figcaption{margin-top:8px;color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:18px;height:12px;border-radius:3px;display:inline-block}
+.sw.main{background:var(--tint);border:1px solid var(--accent)}
+.sw.gate{background:var(--gate);border:1px solid var(--gatefg)}
+.sw.dash{background:none;border-top:2px dashed var(--warnline);height:0;width:22px;border-radius:0}
+.card{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.stage{cursor:pointer;outline:none}
+.stage:hover .card{stroke:var(--accent)}
+.stage:focus-visible .card{stroke:var(--accent);stroke-width:3}
+.stage.on .card{stroke:var(--accent);stroke-width:3}
+.chip{fill:var(--tint);stroke:var(--accent);stroke-width:1}
+.gatebox{fill:var(--gate);stroke:var(--gatefg);stroke-width:1}
+.t{fill:var(--fg);font-size:10.5px}
+.tm{fill:var(--muted);font-size:10.5px}
+.tb{fill:var(--accent);font-size:12px;font-weight:700}
+.th{fill:var(--fg);font-size:13px;font-weight:700;letter-spacing:.04em}
+.tg{fill:var(--gatefg);font-size:11px;font-weight:600}
+.tgl{fill:var(--gatefg);font-size:9.5px;font-weight:700;letter-spacing:.06em}
+.tw{fill:var(--warn);font-size:11.5px;font-weight:600}
+.divider{stroke:var(--line);stroke-width:1}
+.arrow{stroke:var(--muted);stroke-width:1.8;fill:none}
+.dash{stroke:var(--warnline);stroke-width:1.8;fill:none;stroke-dasharray:6 4}
+#panel{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+#panel h2{margin:0 0 4px;font-size:22px}
+#panel .goal{margin:0 0 16px;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.cols h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.cols ol,.cols ul{margin:0;padding-left:20px}
+.cols li{margin:0 0 6px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);padding:1px 6px;border-radius:4px}
+.gatebar{margin-top:16px;padding:12px 16px;background:var(--gate);color:var(--gatefg);border-radius:10px;font-weight:600}
+.note{margin-top:12px;padding:10px 14px;border:1px dashed var(--warnline);border-radius:10px;color:var(--warn);font-size:14px}
+h2.sec{margin:40px 0 12px;font-size:22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tw-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.foot{margin-top:24px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Alur proyek otomasi: 6 tahap dan skill-nya</h1>
+  <p class="sub">Dari ide sampai jalan 24 jam. Tiap tahap punya satu skill utama, beberapa skill yang dipanggil, dan gate yang harus lolos sebelum lanjut. Klik satu tahap untuk melihat isinya.</p>
+
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1280 490" role="img" aria-label="Enam tahap berurutan dari Ide sampai Go-live dan operasi. Tiap tahap menunjukkan skill utama, skill yang dipanggil, dan gate. Tahap 2 bisa dilewati kalau tidak ada tool internal. Kalau tes tahap 5 gagal, kembali ke tahap 4. Di bawah semua tahap ada aturan yang selalu aktif: team-guardrails, caveman, context-mode, handoff.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 z" fill="var(--muted)"/></marker>
+        <marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 z" fill="var(--warnline)"/></marker>
+      </defs>
+
+      <!-- bypass 1 -> 3 -->
+      <path class="dash" d="M120 80 V50 H536 V77" marker-end="url(#aw)"/>
+      <text class="tw" x="328" y="40" text-anchor="middle">tanpa tool internal: lewati tahap 2</text>
+
+      <!-- arrows between cards -->
+      <line class="arrow" x1="214" y1="185" x2="244" y2="185" marker-end="url(#ah)"/>
+      <line class="arrow" x1="422" y1="185" x2="452" y2="185" marker-end="url(#ah)"/>
+      <line class="arrow" x1="630" y1="185" x2="660" y2="185" marker-end="url(#ah)"/>
+      <line class="arrow" x1="838" y1="185" x2="868" y2="185" marker-end="url(#ah)"/>
+      <line class="arrow" x1="1046" y1="185" x2="1076" y2="185" marker-end="url(#ah)"/>
+
+      <!-- loop back 5 -> 4 -->
+      <path class="dash" d="M952 350 V392 H744 V353" marker-end="url(#aw)"/>
+      <text class="tw" x="848" y="412" text-anchor="middle">tes gagal: perbaiki di tahap 4, lalu tes ulang</text>
+
+      <!-- always-on band -->
+      <rect class="chip" x="26" y="434" width="1228" height="40" rx="8"/>
+      <text class="tb" x="640" y="459" text-anchor="middle">Selalu aktif di semua tahap: team-guardrails (sesuai maksud · tidak mengarang · hemat token) + caveman + context-mode + handoff</text>
+
+      <!-- stage 1 -->
+      <g class="stage" data-i="0" tabindex="0" role="button" aria-label="Tahap 1, Ide. Buka detail.">
+        <rect class="card" x="26" y="80" width="188" height="210" rx="10"/>
+        <text class="th" x="38" y="102">1  IDE</text>
+        <line class="divider" x1="38" y1="112" x2="202" y2="112"/>
+        <rect class="chip" x="36" y="122" width="168" height="26" rx="6"/>
+        <text class="tb" x="44" y="139">usecase-brainstorm</text>
+        <text class="tm" x="38" y="172">memanggil</text>
+        <text class="t" x="38" y="190">› brainstorm</text>
+        <text class="t" x="38" y="207">› bmad-product-brief</text>
+        <rect class="gatebox" x="26" y="304" width="188" height="44" rx="8"/>
+        <text class="tgl" x="38" y="320">GATE</text>
+        <text class="tg" x="38" y="338">Brief + jenis proyek</text>
+      </g>
+
+      <!-- stage 2 -->
+      <g class="stage" data-i="1" tabindex="0" role="button" aria-label="Tahap 2, Akses tool. Buka detail.">
+        <rect class="card" x="234" y="80" width="188" height="210" rx="10"/>
+        <text class="th" x="246" y="102">2  AKSES TOOL</text>
+        <line class="divider" x1="246" y1="112" x2="410" y2="112"/>
+        <rect class="chip" x="244" y="122" width="168" height="26" rx="6"/>
+        <text class="tb" x="252" y="139">tool-access</text>
+        <text class="tm" x="246" y="172">memanggil</text>
+        <text class="t" x="246" y="190">› browser-use / chrome</text>
+        <text class="t" x="246" y="207">› gas-rahasia-script-properties</text>
+        <rect class="gatebox" x="234" y="304" width="188" height="44" rx="8"/>
+        <text class="tgl" x="246" y="320">GATE</text>
+        <text class="tg" x="246" y="338">Login + izin tertulis</text>
+      </g>
+
+      <!-- stage 3 -->
+      <g class="stage" data-i="2" tabindex="0" role="button" aria-label="Tahap 3, Rancang. Buka detail.">
+        <rect class="card" x="442" y="80" width="188" height="210" rx="10"/>
+        <text class="th" x="454" y="102">3  RANCANG</text>
+        <line class="divider" x1="454" y1="112" x2="618" y2="112"/>
+        <rect class="chip" x="452" y="122" width="168" height="26" rx="6"/>
+        <text class="tb" x="460" y="139">prd-for-gas / bmad-prd</text>
+        <text class="tm" x="454" y="172">memanggil</text>
+        <text class="t" x="454" y="190">› prd-to-wireframe</text>
+        <text class="t" x="454" y="207">› wireframe-to-uiux</text>
+        <text class="t" x="454" y="224">› bmad-architecture</text>
+        <text class="t" x="454" y="241">› bmad-create-epics-and-stories</text>
+        <text class="t" x="454" y="258">› bmad-ux (kalau ada layar)</text>
+        <rect class="gatebox" x="442" y="304" width="188" height="44" rx="8"/>
+        <text class="tgl" x="454" y="320">GATE</text>
+        <text class="tg" x="454" y="338">PRD disetujui user</text>
+      </g>
+
+      <!-- stage 4 -->
+      <g class="stage" data-i="3" tabindex="0" role="button" aria-label="Tahap 4, Bangun. Buka detail.">
+        <rect class="card" x="650" y="80" width="188" height="210" rx="10"/>
+        <text class="th" x="662" y="102">4  BANGUN</text>
+        <line class="divider" x1="662" y1="112" x2="826" y2="112"/>
+        <rect class="chip" x="660" y="122" width="168" height="26" rx="6"/>
+        <text class="tb" x="668" y="139">ship-internal</text>
+        <rect class="chip" x="660" y="154" width="168" height="26" rx="6"/>
+        <text class="tb" x="668" y="171">smart-autonomous-agent</text>
+        <text class="tm" x="662" y="200">memanggil</text>
+        <text class="t" x="662" y="217">› bmad-build, bmad-code-review</text>
+        <text class="t" x="662" y="234">› security-review, design:*</text>
+        <text class="t" x="662" y="251">› smart-agentv2-*, gas-*</text>
+        <text class="t" x="662" y="268">› web-automation-builder</text>
+        <rect class="gatebox" x="650" y="304" width="188" height="44" rx="8"/>
+        <text class="tgl" x="662" y="320">GATE</text>
+        <text class="tg" x="662" y="338">Tes + security + deploy</text>
+      </g>
+
+      <!-- stage 5 -->
+      <g class="stage" data-i="4" tabindex="0" role="button" aria-label="Tahap 5, Uji dan demo. Buka detail.">
+        <rect class="card" x="858" y="80" width="188" height="210" rx="10"/>
+        <text class="th" x="870" y="102">5  UJI DAN DEMO</text>
+        <line class="divider" x1="870" y1="112" x2="1034" y2="112"/>
+        <rect class="chip" x="868" y="122" width="168" height="26" rx="6"/>
+        <text class="tb" x="876" y="139">test-and-demo</text>
+        <text class="tm" x="870" y="172">memanggil</text>
+        <text class="t" x="870" y="190">› bmad-qa-generate-e2e-tests</text>
+        <text class="t" x="870" y="207">› stakeholder-update</text>
+        <text class="tm" x="870" y="236">hasil untuk tes ulang</text>
+        <text class="t" x="870" y="254">› tests/smoke, tests/agent-eval</text>
+        <rect class="gatebox" x="858" y="304" width="188" height="44" rx="8"/>
+        <text class="tgl" x="870" y="320">GATE</text>
+        <text class="tg" x="870" y="338">Semua skenario PASS</text>
+      </g>
+
+      <!-- stage 6 -->
+      <g class="stage" data-i="5" tabindex="0" role="button" aria-label="Tahap 6, Go-live dan operasi. Buka detail.">
+        <rect class="card" x="1066" y="80" width="188" height="210" rx="10"/>
+        <text class="th" x="1078" y="102">6  GO-LIVE + OPS</text>
+        <line class="divider" x1="1078" y1="112" x2="1242" y2="112"/>
+        <rect class="chip" x="1076" y="122" width="168" height="26" rx="6"/>
+        <text class="tb" x="1084" y="139">golive-ops</text>
+        <text class="tm" x="1078" y="172">memanggil</text>
+        <text class="t" x="1078" y="190">› deploy-checklist</text>
+        <text class="t" x="1078" y="207">› gas-migrasi-database</text>
+        <text class="t" x="1078" y="224">› engineering:debug</text>
+        <text class="t" x="1078" y="241">› smart-agentv2-* (debugging)</text>
+        <text class="t" x="1078" y="258">› bmad-retrospective</text>
+        <rect class="gatebox" x="1066" y="304" width="188" height="44" rx="8"/>
+        <text class="tgl" x="1078" y="320">GATE</text>
+        <text class="tg" x="1078" y="338">Ops siap + rollback teruji</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Enam tahap berurutan. Garis putus-putus oranye: jalan pintas (lewati tahap 2) dan jalan kembali (tes gagal).</figcaption>
+  </figure>
+
+  <div class="legend">
+    <span><i class="sw main"></i> skill tim (plugin sfood-automation)</span>
+    <span>› skill yang dipanggil dari plugin lain (BMAD, smart-platform, gas-*, dan lainnya)</span>
+    <span><i class="sw gate"></i> gate: syarat untuk lanjut</span>
+    <span><i class="sw dash"></i> jalan pintas atau kembali</span>
+  </div>
+
+  <section id="panel" aria-live="polite"></section>
+
+  <h2 class="sec">Jenis proyek menentukan skill tahap 2 sampai 4</h2>
+  <div class="tw-wrap">
+    <table>
+      <thead><tr><th>Jenis proyek</th><th>Tahap 2: Akses tool</th><th>Tahap 3: Rancang</th><th>Tahap 4: Bangun</th></tr></thead>
+      <tbody>
+        <tr><td><code>web-app-gas</code></td><td>Jika memakai tool internal</td><td><code>prd-for-gas</code></td><td><code>ship-internal</code> + skill <code>gas-*</code></td></tr>
+        <tr><td><code>chrome-extension</code></td><td>Wajib</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>web-automation-builder</code></td></tr>
+        <tr><td><code>smart-agent-tool</code></td><td>Wajib</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>smart-autonomous-agent</code> (semua bagian)</td></tr>
+        <tr><td><code>smart-agent-chat</code></td><td>Lewati</td><td><code>bmad-prd</code></td><td><code>ship-internal</code> + <code>smart-autonomous-agent</code> (bagian A, 4, 7)</td></tr>
+        <tr><td><code>pipeline-python</code></td><td>Jika memakai tool internal</td><td><code>bmad-prd</code></td><td><code>ship-internal</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 class="sec">Selalu aktif: team-guardrails</h2>
+  <div class="tw-wrap">
+    <table>
+      <thead><tr><th>Tujuan</th><th>Aturan</th><th>Alat bantu</th></tr></thead>
+      <tbody>
+        <tr><td>Sesuai maksud</td><td>Ulangi tujuan dan arti "selesai" sebelum mulai. Maksimal 4 pertanyaan. Tidak menambah yang tidak diminta. Di akhir, cek hasil terhadap tujuan.</td><td><code>caveman:lean-build</code>, <code>caveman:surgical-patch</code></td></tr>
+        <tr><td>Tidak mengarang</td><td>Setiap fakta punya sumber dari sesi ini. Tidak tahu: tulis <code>[BELUM DIKETAHUI]</code>. Baca ulang data asli. Cari bukti dulu sebelum mengubah.</td><td><code>caveman:investigate-first</code>, <code>caveman:verify-and-stop</code></td></tr>
+        <tr><td>Hemat token</td><td>Jawaban dulu. Baca seperlunya. Output panjang lewat sandbox. Sesi panjang: handoff lalu sesi baru.</td><td><code>caveman</code>, <code>context-mode</code>, <code>handoff</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">Satu proyek boleh menggabungkan beberapa jenis. Skill tim dipasang sebagai plugin <code>sfood-automation</code>; untuk claude.ai tersedia zip per skill.</p>
+</main>
+
+<script>
+(function(){
+  var S = [
+    { n:'1. Ide', skill:'usecase-brainstorm', goal:'Cari use case yang bisa dibuat minggu depan dengan akses yang sudah ada.',
+      steps:['Data akses yang sudah ada: siap, perlu izin, atau belum ada.','Tanya paling banyak 4 hal yang belum diketahui.','Susun 5 sampai 10 use case. Beri skor dampak, kemudahan, dan risiko.','Pilih satu. Tulis brief satu halaman dan pilih jenis proyek.'],
+      calls:['product-management:brainstorm','bmad-method:bmad-product-brief'],
+      gate:'Brief selesai dan jenis proyek dipilih.', out:'docs/brief.md dan satu halaman yang bisa dibagikan.' },
+    { n:'2. Akses tool', skill:'tool-access', goal:'Buktikan robot bisa masuk ke tool sebelum PRD ditulis.',
+      steps:['Tentukan satu tool dan satu tugas pertama.','Spike: jenis login, umur sesi, API di balik halaman, aksi yang tidak bisa dibatalkan, entitas dummy.','Buktikan login dan satu aksi di entitas dummy.','Tulis surat izin untuk security dan pemilik tool.','Setelah izin turun: siapkan akun robot dan tempat simpan rahasia.'],
+      calls:['browser-use atau claude-in-chrome','gas-rahasia-script-properties'],
+      gate:'Login terbukti dan izin tertulis ada.', out:'spikes/00-findings.md dan spikes/approval-request.md.',
+      note:'Dilewati kalau proyek tidak menyentuh tool internal, misalnya agent chat. Password dan kode MFA tidak pernah disimpan.' },
+    { n:'3. Rancang', skill:'prd-for-gas (Apps Script) atau bmad-prd (jenis lain)', goal:'Tulis apa yang akan dibuat sampai bisa dibangun tanpa tebak-tebakan.',
+      steps:['Tulis PRD dari brief dan temuan tahap 2.','Kalau ada layar: tulis DESIGN.md dan EXPERIENCE.md lewat bmad-ux, lalu wireframe.','Tulis keputusan arsitektur.','Pecah menjadi epic dan story.'],
+      calls:['bmad-method:bmad-ux','prd-to-wireframe','wireframe-to-uiux','bmad-method:bmad-architecture','bmad-method:bmad-create-epics-and-stories'],
+      gate:'PRD disetujui user.', out:'PRD, DESIGN.md (kalau ada layar), wireframe, arsitektur, daftar story.' },
+    { n:'4. Bangun', skill:'ship-internal + smart-autonomous-agent', goal:'Buat, tes, deploy, dan lihat sendiri hasilnya jalan.',
+      steps:['Baca CLAUDE.md dan aturan proyek. Jalankan tes sekali untuk tahu kondisi awal.','Bangun per slice lewat bmad-build. Aturan bisnis: tes dulu.','Kalau satu aturan ada di dua kode: tes paritas.','Review kode dengan bmad-code-review. Review layar terhadap DESIGN.md dan aksesibilitas.','Review keamanan (security-review) kalau menyentuh login, rahasia, data pribadi, hak akses, atau HTML.','Deploy: Apps Script "New version", sha256 file di agent SMART, atau zip ekstensi.','Cek nyata setelah deploy, lalu smoke test atau eval set. Perbarui CLAUDE.md. Commit hanya kalau disetujui.'],
+      calls:['bmad-method:bmad-build','bmad-method:bmad-code-review','security-review','design:accessibility-review','design:design-critique','smart-platform:smart-agentv2-*','web-automation-builder (ekstensi)','gas-* (Apps Script)','antislop-* (opsional, review akhir layar)'],
+      gate:'Tes lulus, review keamanan tanpa temuan berat, sudah ter-deploy, dan smoke test lulus.', out:'Versi yang jalan di tempatnya, CLAUDE.md terbaru.',
+      note:'smart-autonomous-agent punya dua jenis: agent yang login ke tool (semua bagian) dan agent chat (bagian A, 4, 7).' },
+    { n:'5. Uji dan demo', skill:'test-and-demo', goal:'Bukti yang bisa dipercaya non-engineer, lalu demo tanpa kejutan.',
+      steps:['Tes E2E: tentukan batas aman dan entitas dummy.','Rancang skenario: jalur normal, sebagian ditolak, file ditolak, waktu, restart.','Buat data berlabel. Dry run, lalu kirim lewat pintu masuk asli.','Pantau tiap tahap. Cek hasil akhir di sistem tujuan.','Laporan tabel PASS atau FAIL dengan bukti.','Simpan skenario yang lulus sebagai smoke test (tests/smoke) atau eval set agent chat (tests/agent-eval), untuk dijalankan ulang setiap deploy.','Demo: health check, file demo dan latihan, panduan layout C (langkah + panel samping tetap).'],
+      calls:['bmad-method:bmad-qa-generate-e2e-tests','product-management:stakeholder-update'],
+      gate:'Semua skenario PASS (atau FAIL yang diterima tertulis).', out:'Laporan E2E dan panduan demo.',
+      note:'Kalau ada yang gagal: laporkan dulu, lalu perbaiki di tahap 4.' },
+    { n:'6. Go-live dan operasi', skill:'golive-ops', goal:'Sistem jalan tanpa pembuatnya.',
+      steps:['Cek gate masuk: laporan E2E, izin tahap 2, review keamanan, smoke test, versi yang dites sama dengan yang di-deploy.','Rencana cutover dengan tanggal, freeze, rollback, dan migrasi data. Uji rollback.','Cutover bertahap. Pantau item asli pertama.','Matikan sistem lama dan trigger-nya, satu per satu, setelah konfirmasi.','Tulis runbook Ops: alert, laporan pengguna, tool berubah tampilan (UI_CHANGED). Ops membaca dan bilang siap.','Pasang ringkasan harian, alert, dan cek harian (probe) di entitas dummy. Kembalikan akses sementara.','Retro setelah masa pantau.'],
+      calls:['engineering:deploy-checklist','gas-migrasi-database','engineering:debug','smart-platform:smart-agentv2-session-debugging','bmad-method:bmad-retrospective'],
+      gate:'Ops bilang siap dan rollback sudah teruji.', out:'docs/cutover.md, docs/runbook-ops.md, retro.' }
+  ];
+  var panel = document.getElementById('panel');
+  var stages = document.querySelectorAll('.stage');
+  function el(tag, text, cls){ var e=document.createElement(tag); if(text!==undefined) e.textContent=text; if(cls) e.className=cls; return e; }
+  function list(tag, items, asCode){
+    var l = el(tag);
+    items.forEach(function(t){ var li=el('li'); if(asCode){ li.appendChild(el('code', t)); } else { li.textContent=t; } l.appendChild(li); });
+    return l;
+  }
+  function col(title, node){ var d=el('div'); d.appendChild(el('h3', title)); d.appendChild(node); return d; }
+  function show(i){
+    var s = S[i];
+    stages.forEach(function(g,k){ g.classList.toggle('on', k===i); g.setAttribute('aria-pressed', k===i ? 'true':'false'); });
+    panel.textContent = '';
+    panel.appendChild(el('h2', s.n));
+    panel.appendChild(el('p', s.goal, 'goal'));
+    var cols = el('div', undefined, 'cols');
+    var sk = el('div'); sk.appendChild(el('h3','Skill utama')); sk.appendChild(list('ul',[s.skill],true));
+    var c2 = el('div'); c2.appendChild(el('h3','Memanggil')); c2.appendChild(list('ul', s.calls, true));
+    var left = el('div'); left.appendChild(sk); left.appendChild(el('div')); left.lastChild.style.height='16px'; left.appendChild(c2);
+    cols.appendChild(col('Langkah', list('ol', s.steps)));
+    cols.appendChild(left);
+    panel.appendChild(cols);
+    var g = el('div', undefined, 'gatebar'); g.textContent = 'Gate: ' + s.gate + '  Hasil: ' + s.out;
+    panel.appendChild(g);
+    if(s.note){ panel.appendChild(el('div', s.note, 'note')); }
+  }
+  stages.forEach(function(g){
+    var i = parseInt(g.getAttribute('data-i'),10);
+    g.addEventListener('click', function(){ show(i); });
+    g.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); show(i); } });
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>

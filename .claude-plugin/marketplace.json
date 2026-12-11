@@ -1,0 +1,11 @@
+{
+  "name": "sfood-automation",
+  "owner": { "name": "Farras" },
+  "plugins": [
+    {
+      "name": "sfood-automation",
+      "source": "./",
+      "description": "Team skills for internal automation projects, from idea to 24/7 operation."
+    }
+  ]
+}
